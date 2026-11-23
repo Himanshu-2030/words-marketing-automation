@@ -17,6 +17,7 @@ from core.storage_manager import StorageManager
 from core.instagram_publisher import InstagramPublisher
 from core.facebook_publisher import FacebookPublisher
 from core.notifier import Notifier
+from core.master_library import MasterQuoteLibrary
 
 
 class MarketingScheduler:
@@ -158,6 +159,15 @@ class MarketingScheduler:
                     fb_status="published" if fb_video_id else "failed",
                     last_error="; ".join(errors) if errors else None
                 )
+
+                # Mark quote as used in Master Google Sheet
+                quote_id = post.get("quote_id")
+                if quote_id:
+                    try:
+                        MasterQuoteLibrary().mark_quote_used(quote_id, post_id)
+                    except Exception as e:
+                        log_event("WARNING", "scheduler", f"Failed to mark quote {quote_id} in Google Sheet: {e}")
+
                 self.notifier.notify_published(post_id, quote, f"IG:{ig_media_id} | FB:{fb_video_id}")
                 published_ids.append(post_id)
             else:

@@ -13,6 +13,10 @@ build/
 .env
 .env.local
 .env.*.local
+credentials/
+*.json
+!database/*.json
+!fallback_content/*.json
 
 # Output videos and temporary media
 data/videos/*.mp4

@@ -18,6 +18,7 @@ from config.prompts import (
     CATEGORIES
 )
 from core.deduplicator import is_duplicate
+from core.master_library import MasterQuoteLibrary
 from database.db import save_quote, log_event
 
 
@@ -171,9 +172,55 @@ def get_fallback_content(category: Optional[str] = None) -> Dict[str, Any]:
 def generate_post_content(category: Optional[str] = None, max_attempts: int = 4) -> Dict[str, Any]:
     """
     Main entry point for generating content.
-    Tries the configured LLM provider, validates output, checks duplicate similarity,
-    and seamlessly falls back to the curated quote queue if needed.
+    1. First checks the Master Google Sheet in Google Drive for curated, approved quotes.
+    2. Falls back to configured LLM (Gemini/Groq) or local fallback queue.
     """
+    # Priority 1: Check Master Google Sheet in Google Drive
+    try:
+        master_lib = MasterQuoteLibrary()
+        master_quote = master_lib.get_next_quote_for_reel()
+        if master_quote:
+            quote_text = master_quote["quote"]
+            quote_id = master_quote["id"]
+            quote_category = master_quote.get("category", "Discipline")
+            hook = master_quote.get("hook", "A quiet reminder for today.")
+
+            captions = [
+                f"You don't need endless motivation — you need consistency. Remind yourself daily with {APP_NAME}.\n\nSave this post whenever you need grounding.",
+                f"Real growth is quiet. It happens in the decisions nobody else sees.\n\nKeep high-impact wisdom right on your home screen with {APP_NAME}.",
+                f"Perspective changes everything. When things feel overwhelming, focus on the single next move.\n\nStay focused with daily affirmations on {APP_NAME}."
+            ]
+
+            cta = f"{APP_NAME} — {APP_TAGLINE} Link in bio to download."
+            hashtags = [
+                "#discipline", "#stoicism", "#mindsetshift", "#mentalstrength",
+                "#wordsapp", "#dailywisdom", "#focus", "#consistency", "#thoughtfultone"
+            ]
+
+            content = {
+                "id": quote_id,
+                "quote": quote_text,
+                "author": master_quote.get("author", "Thoughtful Tone"),
+                "category": quote_category,
+                "hook": hook,
+                "caption": random.choice(captions),
+                "cta": cta,
+                "hashtags": hashtags,
+                "source": "google_drive_master_vault"
+            }
+
+            save_quote(
+                quote_id=quote_id,
+                text=quote_text,
+                author=content["author"],
+                category=quote_category,
+                source="google_drive_master_vault"
+            )
+            log_event("INFO", "content_generator", f"Loaded quote {quote_id} from Master Google Drive Vault: '{quote_text[:40]}...'")
+            return content
+    except Exception as e:
+        log_event("WARNING", "content_generator", f"Could not pull from Master Google Sheet: {e}. Falling back to pipeline.")
+
     if not category:
         category = random.choice(CATEGORIES)
 
