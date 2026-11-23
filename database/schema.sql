@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS posts (
     published_at TEXT,
     ig_container_id TEXT,
     ig_media_id TEXT,
+    fb_post_id TEXT,
+    fb_status TEXT DEFAULT 'pending',
     retry_count INTEGER DEFAULT 0,
     last_error TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,

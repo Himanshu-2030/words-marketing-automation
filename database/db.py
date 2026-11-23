@@ -15,11 +15,19 @@ def get_connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    """Initializes the SQLite database with the schema."""
+    """Initializes the SQLite database with the schema and runs minor migrations."""
     with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
         schema = f.read()
     with get_connection() as conn:
         conn.executescript(schema)
+        # Migrate columns for Facebook integration if missing
+        cursor = conn.cursor()
+        cursor.execute("PRAGMA table_info(posts)")
+        existing_cols = [r["name"] for r in cursor.fetchall()]
+        if "fb_post_id" not in existing_cols:
+            conn.execute("ALTER TABLE posts ADD COLUMN fb_post_id TEXT")
+        if "fb_status" not in existing_cols:
+            conn.execute("ALTER TABLE posts ADD COLUMN fb_status TEXT DEFAULT 'pending'")
 
 
 def log_event(level: str, module: str, message: str) -> None:

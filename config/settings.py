@@ -14,9 +14,11 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower().strip()
 LLM_MODEL = os.getenv("LLM_MODEL", "gemini-1.5-flash").strip()
 
-# 2. Instagram Graph API Configuration
+# 2. Meta Instagram & Facebook Graph API Configuration
 INSTAGRAM_ACCOUNT_ID = os.getenv("INSTAGRAM_ACCOUNT_ID", "").strip()
 INSTAGRAM_ACCESS_TOKEN = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
+FACEBOOK_PAGE_ID = os.getenv("FACEBOOK_PAGE_ID", "").strip()
+FACEBOOK_ACCESS_TOKEN = os.getenv("FACEBOOK_ACCESS_TOKEN", "").strip() or INSTAGRAM_ACCESS_TOKEN
 INSTAGRAM_API_VERSION = os.getenv("INSTAGRAM_API_VERSION", "v21.0").strip()
 
 # 3. Storage Configuration (Google Drive as Primary, Cloudflare R2 as Optional Fallback)

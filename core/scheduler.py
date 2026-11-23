@@ -15,18 +15,20 @@ from core.content_generator import generate_post_content
 from core.video_renderer import render_reel_video
 from core.storage_manager import StorageManager
 from core.instagram_publisher import InstagramPublisher
+from core.facebook_publisher import FacebookPublisher
 from core.notifier import Notifier
 
 
 class MarketingScheduler:
     """
     Orchestrates automated batch generation, scheduling calendar,
-    queue maintenance, and continuous Instagram publishing.
+    queue maintenance, and continuous Instagram & Facebook publishing.
     """
 
     def __init__(self):
         self.storage = StorageManager()
         self.publisher = InstagramPublisher()
+        self.fb_publisher = FacebookPublisher()
         self.notifier = Notifier()
 
     def generate_and_schedule_reel(self, scheduled_for: datetime) -> str:
@@ -110,8 +112,8 @@ class MarketingScheduler:
 
     def publish_due_reels(self) -> List[str]:
         """
-        Pulls posts that are scheduled and due for publication, and publishes them.
-        Handles retries and error reporting.
+        Pulls posts that are scheduled and due for publication, and publishes them
+        simultaneously to both Instagram and Facebook.
         """
         due_posts = get_due_posts(limit=2)
         published_ids = []
@@ -121,36 +123,55 @@ class MarketingScheduler:
             storage_url = post["storage_url"]
             caption = post["caption"]
             quote = post["quote_text"]
+            hook = post["hook"]
             retry_count = post["retry_count"] or 0
 
             update_post(post_id, status="publishing")
 
+            ig_media_id = None
+            fb_video_id = None
+            errors = []
+
+            # 1. Publish to Instagram
             try:
-                media_id = self.publisher.publish_reel(storage_url, caption)
-                now_iso = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+                ig_media_id = self.publisher.publish_reel(storage_url, caption)
+                log_event("INFO", "scheduler", f"Instagram published for {post_id}: {ig_media_id}")
+            except Exception as e:
+                errors.append(f"IG: {str(e)}")
+
+            # 2. Publish to Facebook Page simultaneously
+            try:
+                fb_video_id = self.fb_publisher.publish_video(storage_url, hook, caption)
+                log_event("INFO", "scheduler", f"Facebook published for {post_id}: {fb_video_id}")
+            except Exception as e:
+                errors.append(f"FB: {str(e)}")
+
+            now_iso = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+
+            if ig_media_id or fb_video_id:
                 update_post(
                     post_id,
                     status="published",
                     published_at=now_iso,
-                    ig_media_id=media_id,
-                    last_error=None
+                    ig_media_id=ig_media_id,
+                    fb_post_id=fb_video_id,
+                    fb_status="published" if fb_video_id else "failed",
+                    last_error="; ".join(errors) if errors else None
                 )
-                self.notifier.notify_published(post_id, quote, media_id)
+                self.notifier.notify_published(post_id, quote, f"IG:{ig_media_id} | FB:{fb_video_id}")
                 published_ids.append(post_id)
-                log_event("INFO", "scheduler", f"Post {post_id} published successfully! Media ID: {media_id}")
-
-            except Exception as e:
-                err_msg = str(e)
+            else:
                 new_retry = retry_count + 1
                 new_status = "failed" if new_retry >= 3 else "scheduled"
+                err_summary = "; ".join(errors) if errors else "Unknown error"
                 update_post(
                     post_id,
                     status=new_status,
                     retry_count=new_retry,
-                    last_error=err_msg
+                    last_error=err_summary
                 )
-                self.notifier.notify_failure(post_id, err_msg)
-                log_event("ERROR", "scheduler", f"Publishing failed for {post_id} (Attempt {new_retry}/3): {err_msg}")
+                self.notifier.notify_failure(post_id, err_summary)
+                log_event("ERROR", "scheduler", f"Publishing failed for {post_id} (Attempt {new_retry}/3): {err_summary}")
 
         return published_ids
 

@@ -53,21 +53,33 @@ def run_checks():
         print("  [!] No LLM API key detected.")
         print("      -> Safe Mode Active: The engine will seamlessly use the curated 1,000-quote fallback library.")
 
-    # 3. Instagram Graph API Check
-    print("\n3. INSTAGRAM GRAPH API:")
+    # 3. Instagram & Facebook Graph API Check
+    print("\n3. META GRAPH API (INSTAGRAM & FACEBOOK):")
+    from core.facebook_publisher import FacebookPublisher
     publisher = InstagramPublisher()
+    fb_publisher = FacebookPublisher()
+
     if publisher.is_configured():
         masked_token = INSTAGRAM_ACCESS_TOKEN[:8] + "..." + INSTAGRAM_ACCESS_TOKEN[-4:]
-        print(f"  [✓] Account ID: {INSTAGRAM_ACCOUNT_ID}")
-        print(f"  [✓] Access Token: {masked_token}")
+        print(f"  [✓] IG Account ID: {INSTAGRAM_ACCOUNT_ID}")
+        print(f"  [✓] Meta Access Token: {masked_token}")
         ok, msg = publisher.verify_credentials()
         if ok:
-            print(f"  [✓] Meta Connection: {msg}")
+            print(f"  [✓] Instagram Connection: {msg}")
         else:
-            print(f"  [✗] Meta Connection Warning: {msg}")
+            print(f"  [✗] Instagram Connection Warning: {msg}")
     else:
         print("  [!] Instagram credentials not yet configured in .env.")
         print("      -> The engine is running in Dry-Run / Simulation Mode.")
+
+    if fb_publisher.is_configured():
+        ok, msg = fb_publisher.verify_credentials()
+        if ok:
+            print(f"  [✓] Facebook Connection: {msg}")
+        else:
+            print(f"  [✗] Facebook Connection Warning: {msg}")
+    else:
+        print("  [!] Facebook Page ID not set in .env (Simulated mode active).")
 
     # 4. Storage Check
     print("\n4. MEDIA STORAGE:")
