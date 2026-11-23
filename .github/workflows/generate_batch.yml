@@ -1,0 +1,73 @@
+name: Bulk Content Generation & Advance Scheduling
+
+on:
+  schedule:
+    # Runs weekly on Sunday at 00:00 UTC to maintain advance queue
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of Reels to generate and schedule'
+        required: true
+        default: '14'
+        type: string
+      interval:
+        description: 'Hours between consecutive scheduled Reels'
+        required: true
+        default: '12'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate_batch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install System FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate and Advance Schedule Reels
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemini-1.5-flash' }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          STORAGE_PROVIDER: ${{ secrets.STORAGE_PROVIDER || 'cloudflare_r2' }}
+          CLOUDFLARE_R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_R2_ACCOUNT_ID }}
+          CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
+          CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_R2_BUCKET_NAME: ${{ secrets.CLOUDFLARE_R2_BUCKET_NAME || 'words-marketing-reels' }}
+          CLOUDFLARE_R2_PUBLIC_URL: ${{ secrets.CLOUDFLARE_R2_PUBLIC_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          COUNT="${{ inputs.count || '14' }}"
+          INTERVAL="${{ inputs.interval || '12' }}"
+          python scripts/generate_batch.py --count "$COUNT" --interval "$INTERVAL"
+
+      - name: Commit and Push Database State
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/marketing.db
+          git diff --staged --quiet || (git commit -m "chore(marketing): advance schedule batch [skip ci]" && git push)

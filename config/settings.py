@@ -1,0 +1,64 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Base Directory is repo root
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load .env if present
+load_dotenv(BASE_DIR / ".env")
+
+# 1. LLM API Configuration
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower().strip()
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-1.5-flash").strip()
+
+# 2. Instagram Graph API Configuration
+INSTAGRAM_ACCOUNT_ID = os.getenv("INSTAGRAM_ACCOUNT_ID", "").strip()
+INSTAGRAM_ACCESS_TOKEN = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
+INSTAGRAM_API_VERSION = os.getenv("INSTAGRAM_API_VERSION", "v21.0").strip()
+
+# 3. Storage Configuration (Cloudflare R2)
+STORAGE_PROVIDER = os.getenv("STORAGE_PROVIDER", "cloudflare_r2").lower().strip()
+CLOUDFLARE_R2_ACCOUNT_ID = os.getenv("CLOUDFLARE_R2_ACCOUNT_ID", "").strip()
+CLOUDFLARE_R2_ACCESS_KEY_ID = os.getenv("CLOUDFLARE_R2_ACCESS_KEY_ID", "").strip()
+CLOUDFLARE_R2_SECRET_ACCESS_KEY = os.getenv("CLOUDFLARE_R2_SECRET_ACCESS_KEY", "").strip()
+CLOUDFLARE_R2_BUCKET_NAME = os.getenv("CLOUDFLARE_R2_BUCKET_NAME", "words-marketing-reels").strip()
+CLOUDFLARE_R2_PUBLIC_URL = os.getenv("CLOUDFLARE_R2_PUBLIC_URL", "").rstrip("/")
+
+# 4. Telegram Notification Configuration
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+
+# 5. App & Marketing Metadata
+APP_NAME = os.getenv("APP_NAME", "Words")
+APP_TAGLINE = os.getenv("APP_TAGLINE", "Wisdom and focus, right where you look.")
+APP_PLAYSTORE_URL = os.getenv("APP_PLAYSTORE_URL", "https://play.google.com/store/apps/details?id=com.auren.words")
+APP_WEBSITE_URL = os.getenv("APP_WEBSITE_URL", "https://words.auren.app")
+
+# 6. Video Specifications
+VIDEO_WIDTH = int(os.getenv("VIDEO_WIDTH", "1080"))
+VIDEO_HEIGHT = int(os.getenv("VIDEO_HEIGHT", "1920"))
+VIDEO_FPS = int(os.getenv("VIDEO_FPS", "30"))
+VIDEO_DURATION_SECONDS = int(os.getenv("VIDEO_DURATION_SECONDS", "7"))
+VIDEO_BACKGROUND_COLOR = os.getenv("VIDEO_BACKGROUND_COLOR", "#060606")
+VIDEO_TEXT_COLOR = os.getenv("VIDEO_TEXT_COLOR", "#FFFFFF")
+
+# Asset Paths
+FONT_PATH = BASE_DIR / os.getenv("FONT_PATH", "assets/fonts/Georgia.ttf")
+BRAND_FONT_PATH = BASE_DIR / os.getenv("BRAND_FONT_PATH", "assets/fonts/DinAlternate.ttf")
+APP_ICON_PATH = BASE_DIR / os.getenv("APP_ICON_PATH", "assets/branding/app_icon.png")
+AUDIO_PATH = BASE_DIR / "assets/audio/ambient_default.mp3"
+FALLBACK_QUOTES_PATH = BASE_DIR / "fallback_content/curated_quotes.json"
+
+# Database & Storage Directories
+DATA_DIR = BASE_DIR / "data"
+DB_PATH = DATA_DIR / "marketing.db"
+VIDEOS_DIR = DATA_DIR / "videos"
+TEMP_DIR = DATA_DIR / "temp"
+
+# Ensure runtime directories exist
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
+TEMP_DIR.mkdir(parents=True, exist_ok=True)

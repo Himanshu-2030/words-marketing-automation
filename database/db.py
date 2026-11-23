@@ -1,0 +1,177 @@
+import sqlite3
+from datetime import datetime
+from pathlib import Path
+from typing import List, Dict, Any, Optional
+from config.settings import DB_PATH, BASE_DIR
+
+SCHEMA_PATH = BASE_DIR / "database/schema.sql"
+
+
+def get_connection() -> sqlite3.Connection:
+    """Returns a connection to the SQLite database with row factory enabled."""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db() -> None:
+    """Initializes the SQLite database with the schema."""
+    with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
+        schema = f.read()
+    with get_connection() as conn:
+        conn.executescript(schema)
+
+
+def log_event(level: str, module: str, message: str) -> None:
+    """Logs an internal system event to the database."""
+    try:
+        with get_connection() as conn:
+            conn.execute(
+                "INSERT INTO system_logs (level, module, message) VALUES (?, ?, ?)",
+                (level.upper(), module, message)
+            )
+    except Exception as e:
+        print(f"[LOG FAIL] {level} {module}: {message} (Error: {e})")
+
+
+def get_all_quote_texts() -> List[str]:
+    """Retrieves all existing quote texts for duplicate detection."""
+    with get_connection() as conn:
+        rows = conn.execute("SELECT text FROM quotes").fetchall()
+        return [row["text"] for row in rows]
+
+
+def save_quote(quote_id: str, text: str, author: str, category: str, source: str) -> bool:
+    """Inserts a quote into the database. Returns True if inserted, False if already exists."""
+    with get_connection() as conn:
+        try:
+            conn.execute(
+                """
+                INSERT INTO quotes (id, text, author, category, source, times_used, created_at)
+                VALUES (?, ?, ?, ?, ?, 0, datetime('now'))
+                """,
+                (quote_id, text, author, category, source)
+            )
+            return True
+        except sqlite3.IntegrityError:
+            return False
+
+
+def mark_quote_used(quote_id: str) -> None:
+    """Increments the usage count and updates last_used_at timestamp for a quote."""
+    with get_connection() as conn:
+        conn.execute(
+            """
+            UPDATE quotes
+            SET times_used = times_used + 1, last_used_at = datetime('now')
+            WHERE id = ?
+            """,
+            (quote_id,)
+        )
+
+
+def create_post(
+    post_id: str,
+    quote_id: Optional[str],
+    hook: str,
+    quote_text: str,
+    caption: str,
+    hashtags: str,
+    cta: str,
+    video_filename: str,
+    video_local_path: str,
+    status: str = "draft",
+    scheduled_for: Optional[str] = None
+) -> None:
+    """Creates a new post entry in the database."""
+    with get_connection() as conn:
+        conn.execute(
+            """
+            INSERT INTO posts (
+                id, quote_id, hook, quote_text, caption, hashtags, cta,
+                video_filename, video_local_path, status, scheduled_for, created_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+            """,
+            (
+                post_id, quote_id, hook, quote_text, caption, hashtags, cta,
+                video_filename, video_local_path, status, scheduled_for
+            )
+        )
+
+
+def update_post(post_id: str, **kwargs) -> None:
+    """Updates fields of a post dynamically."""
+    if not kwargs:
+        return
+    set_clause = ", ".join([f"{k} = ?" for k in kwargs.keys()])
+    values = list(kwargs.values()) + [post_id]
+    with get_connection() as conn:
+        conn.execute(f"UPDATE posts SET {set_clause} WHERE id = ?", values)
+
+
+def get_post(post_id: str) -> Optional[Dict[str, Any]]:
+    """Gets a post by its ID."""
+    with get_connection() as conn:
+        row = conn.execute("SELECT * FROM posts WHERE id = ?", (post_id,)).fetchone()
+        return dict(row) if row else None
+
+
+def get_due_posts(limit: int = 1) -> List[Dict[str, Any]]:
+    """Returns posts that are scheduled and ready to be published (scheduled_for <= now)."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            """
+            SELECT * FROM posts
+            WHERE status = 'scheduled'
+              AND (scheduled_for IS NULL OR scheduled_for <= datetime('now'))
+            ORDER BY scheduled_for ASC
+            LIMIT ?
+            """,
+            (limit,)
+        )
+        return [dict(r) for r in rows]
+
+
+def get_scheduled_queue_count() -> int:
+    """Returns how many posts are waiting in the scheduled queue."""
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT COUNT(*) as count FROM posts WHERE status = 'scheduled'"
+        ).fetchone()
+        return row["count"] if row else 0
+
+
+def get_posts_by_status(status: str, limit: int = 50) -> List[Dict[str, Any]]:
+    """Returns posts with a specific status."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM posts WHERE status = ? ORDER BY created_at DESC LIMIT ?",
+            (status, limit)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def record_analytics(
+    post_id: str,
+    ig_media_id: str,
+    views: int,
+    reach: int,
+    likes: int,
+    comments: int,
+    shares: int,
+    saved: int
+) -> None:
+    """Records Instagram performance metrics for a published reel."""
+    engagement = (likes + comments + shares + saved)
+    rate = (engagement / reach * 100) if reach > 0 else 0.0
+    with get_connection() as conn:
+        conn.execute(
+            """
+            INSERT INTO analytics (
+                post_id, ig_media_id, views, reach, likes, comments, shares, saved, engagement_rate, synced_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+            """,
+            (post_id, ig_media_id, views, reach, likes, comments, shares, saved, round(rate, 2))
+        )
