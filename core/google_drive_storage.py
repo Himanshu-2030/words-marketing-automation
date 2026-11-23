@@ -41,21 +41,42 @@ class GoogleDriveStorage:
         self._init_service()
 
     def _init_service(self):
-        """Initializes the Google Drive API v3 service using Service Account credentials."""
+        """Initializes the Google Drive API v3 service using OAuth credentials or Service Account."""
         if not GOOGLE_CLIENT_AVAILABLE:
             log_event("WARNING", "google_drive", "Google client libraries not installed.")
             return
 
         creds = None
-        # 1. Check raw JSON string in environment variable (Ideal for GitHub Actions secrets)
-        if GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON:
+
+        # 1. OAuth2 User Credentials with Refresh Token (Personal Drive 15GB Quota)
+        client_id = os.getenv("GOOGLE_DRIVE_CLIENT_ID", "").strip()
+        client_secret = os.getenv("GOOGLE_DRIVE_CLIENT_SECRET", "").strip()
+        refresh_token = os.getenv("GOOGLE_DRIVE_REFRESH_TOKEN", "").strip()
+
+        if client_id and client_secret and refresh_token:
+            try:
+                from google.oauth2.credentials import Credentials
+                creds = Credentials(
+                    None,
+                    refresh_token=refresh_token,
+                    token_uri="https://oauth2.googleapis.com/token",
+                    client_id=client_id,
+                    client_secret=client_secret,
+                    scopes=self.SCOPES
+                )
+                log_event("INFO", "google_drive", "Using OAuth2 User Credentials for Google Drive.")
+            except Exception as e:
+                log_event("ERROR", "google_drive", f"Failed to initialize OAuth2 credentials: {e}")
+
+        # 2. Check raw JSON string in environment variable (Service Account)
+        elif GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON:
             try:
                 info = json.loads(GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON)
                 creds = service_account.Credentials.from_service_account_info(info, scopes=self.SCOPES)
             except Exception as e:
                 log_event("ERROR", "google_drive", f"Failed to parse GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: {e}")
 
-        # 2. Check local file path
+        # 3. Check local file path (Service Account)
         elif GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE:
             file_path = Path(GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE)
             if not file_path.is_absolute():
@@ -126,8 +147,8 @@ class GoogleDriveStorage:
             ).execute()
 
             # 5. Build Direct Streaming URLs
-            # Google's lh3 usercontent CDN endpoint provides direct byte streaming for public files:
-            direct_url = f"https://lh3.googleusercontent.com/d/{file_id}"
+            # Google's direct usercontent download endpoint provides direct byte streaming for public files:
+            direct_url = f"https://drive.usercontent.google.com/download?id={file_id}&export=download"
 
             log_event("INFO", "google_drive", f"Set public permission. Direct stream URL: {direct_url}")
             return direct_url
@@ -147,7 +168,7 @@ class GoogleDriveStorage:
             "Range": "bytes=0-1024"
         }
         try:
-            resp = requests.get(url, headers=headers, timeout=10, stream=True)
+            resp = requests.get(url, headers=headers, allow_redirects=True, timeout=10, stream=True)
             content_type = resp.headers.get("Content-Type", "")
             status_code = resp.status_code
 
