@@ -71,12 +71,23 @@ def run_checks():
 
     # 4. Storage Check
     print("\n4. MEDIA STORAGE:")
-    if CLOUDFLARE_R2_ACCOUNT_ID and CLOUDFLARE_R2_ACCESS_KEY_ID:
-        print(f"  [✓] Cloudflare R2 configured (Account: {CLOUDFLARE_R2_ACCOUNT_ID[:8]}...)")
-        print(f"  [✓] Public Base URL: {CLOUDFLARE_R2_PUBLIC_URL or 'Default r2.dev'}")
-    else:
-        print("  [!] Cloudflare R2 credentials not set.")
-        print("      -> Local / Simulated URL mode active.")
+    print(f"  [i] Primary Provider: {STORAGE_PROVIDER.upper()}")
+    if STORAGE_PROVIDER == "google_drive":
+        from core.google_drive_storage import GoogleDriveStorage
+        gdrive = GoogleDriveStorage()
+        if gdrive.is_configured():
+            print("  [✓] Google Drive API Service Account Authenticated.")
+            print(f"  [✓] Folder ID: {gdrive.folder_id or 'Root Drive'}")
+        else:
+            print("  [!] Google Drive Service Account not yet configured in .env.")
+            print("      -> Simulation mode active for media storage.")
+    elif STORAGE_PROVIDER == "cloudflare_r2":
+        if CLOUDFLARE_R2_ACCOUNT_ID and CLOUDFLARE_R2_ACCESS_KEY_ID:
+            print(f"  [✓] Cloudflare R2 configured (Account: {CLOUDFLARE_R2_ACCOUNT_ID[:8]}...)")
+            print(f"  [✓] Public Base URL: {CLOUDFLARE_R2_PUBLIC_URL or 'Default r2.dev'}")
+        else:
+            print("  [!] Cloudflare R2 credentials not set.")
+            print("      -> Local / Simulated URL mode active.")
 
     # 5. Telegram Notifications
     print("\n5. TELEGRAM NOTIFICATIONS (OPTIONAL):")

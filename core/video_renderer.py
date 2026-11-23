@@ -230,11 +230,12 @@ def render_reel_video(
             "-t", str(duration),
             "-i", str(AUDIO_PATH),
             "-filter_complex",
-            f"[0:v]{video_filter}[v];[1:a]afade=t=in:st=0:d=0.8,afade=t=out:st={duration - 0.8}:d=0.8,volume=0.3[a]",
+            f"[0:v]{video_filter}[v];[1:a]afade=t=in:st=0:d=0.8,afade=t=out:st={duration - 0.8}:d=0.8,volume=0.85[a]",
             "-map", "[v]",
             "-map", "[a]",
             "-c:a", "aac",
-            "-b:a", "128k"
+            "-b:a", "192k",
+            "-ac", "2"
         ])
     else:
         cmd.extend([

@@ -19,8 +19,15 @@ INSTAGRAM_ACCOUNT_ID = os.getenv("INSTAGRAM_ACCOUNT_ID", "").strip()
 INSTAGRAM_ACCESS_TOKEN = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
 INSTAGRAM_API_VERSION = os.getenv("INSTAGRAM_API_VERSION", "v21.0").strip()
 
-# 3. Storage Configuration (Cloudflare R2)
-STORAGE_PROVIDER = os.getenv("STORAGE_PROVIDER", "cloudflare_r2").lower().strip()
+# 3. Storage Configuration (Google Drive as Primary, Cloudflare R2 as Optional Fallback)
+STORAGE_PROVIDER = os.getenv("STORAGE_PROVIDER", "google_drive").lower().strip()
+
+# Google Drive Storage Settings
+GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON = os.getenv("GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON", "").strip()
+GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE", "credentials/google_service_account.json").strip()
+GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID", "").strip()
+
+# Cloudflare R2 Storage Settings (Optional)
 CLOUDFLARE_R2_ACCOUNT_ID = os.getenv("CLOUDFLARE_R2_ACCOUNT_ID", "").strip()
 CLOUDFLARE_R2_ACCESS_KEY_ID = os.getenv("CLOUDFLARE_R2_ACCESS_KEY_ID", "").strip()
 CLOUDFLARE_R2_SECRET_ACCESS_KEY = os.getenv("CLOUDFLARE_R2_SECRET_ACCESS_KEY", "").strip()

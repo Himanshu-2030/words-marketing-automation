@@ -117,21 +117,26 @@ To run this engine 100% free without spending a single penny, configure these 3 
 
 ---
 
-### 2. Cloudflare R2 Storage (100% Free 10GB Tier)
-Meta requires a publicly accessible HTTPS URL to fetch video files when publishing Reels.
-1. Sign up for a free account at [Cloudflare](https://dash.cloudflare.com/).
-2. In the sidebar, select **R2 Object Storage**.
-3. Create a bucket named `words-marketing-reels`.
-4. Click **Settings** in the bucket -> **Public Access** -> Enable **R2.dev subdomain** (or connect a custom domain). Copy the public URL (e.g. `https://pub-xxxxxxxxxxxx.r2.dev`).
-5. Under R2 Overview, click **Manage R2 API Tokens** -> **Create API Token** (Permissions: Object Read & Write).
-6. Note down:
-   - `CLOUDFLARE_R2_ACCOUNT_ID`
-   - `CLOUDFLARE_R2_ACCESS_KEY_ID`
-   - `CLOUDFLARE_R2_SECRET_ACCESS_KEY`
-   - `CLOUDFLARE_R2_BUCKET_NAME`
-   - `CLOUDFLARE_R2_PUBLIC_URL`
+### 2. Google Drive API Storage (Primary - 100% Free 15GB Tier)
+Replaces Cloudflare R2 as our primary video hosting engine.
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a new project (e.g. `Words-Marketing-Engine`).
+3. In the search bar, search for **Google Drive API** and click **Enable**.
+4. Go to **IAM & Admin** -> **Service Accounts** -> Click **Create Service Account**:
+   - Name: `words-marketing-uploader`
+   - Role: `Editor` or `Owner`.
+5. Click on the created service account -> Go to the **Keys** tab -> **Add Key** -> **Create new key** -> Select **JSON**.
+   - Download the JSON file (e.g. save to `credentials/google_service_account.json` locally, or copy its raw JSON text into GitHub Secrets as `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON`).
+6. *(Recommended)* Open your Google Drive in your browser, create a folder named `Words_Marketing_Reels`, click **Share**, and share it with the service account email (e.g. `words-marketing-uploader@...iam.gserviceaccount.com`) as **Editor**. Copy the folder ID from the URL (the string after `/folders/...`).
+7. Add to your `.env` or GitHub Secrets:
+   - `STORAGE_PROVIDER=google_drive`
+   - `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON=<raw_json_string>`
+   - `GOOGLE_DRIVE_FOLDER_ID=<folder_id>`
 
 ---
+
+### 3. Alternative: Cloudflare R2 Storage (Optional Fallback)
 
 ### 3. Meta Instagram Graph API (Official Publishing)
 1. Ensure your Instagram account is switched to a **Professional / Creator Account**.
