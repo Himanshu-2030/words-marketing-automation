@@ -194,7 +194,7 @@ def generate_post_content(category: Optional[str] = None, max_attempts: int = 4)
             cta = f"{APP_NAME} — {APP_TAGLINE} Link in bio to download."
             hashtags = [
                 "#discipline", "#stoicism", "#mindsetshift", "#mentalstrength",
-                "#wordsapp", "#dailywisdom", "#focus", "#consistency", "#thoughtfultone"
+                "#wordsapp", "#dailywisdom", "#focus", "#consistency", "#wordsofficialapp"
             ]
 
             content = {

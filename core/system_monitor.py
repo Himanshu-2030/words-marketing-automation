@@ -112,7 +112,7 @@ def generate_status_markdown(telemetry: Dict[str, Any]) -> str:
 
 > **System Health:** {telemetry['status']}  
 > **Last Heartbeat:** `{telemetry['timestamp_ist']}`  
-> **Instagram Profile:** [@thoughtful.tone](https://www.instagram.com/thoughtful.tone/)  
+> **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
 ---

@@ -29,7 +29,7 @@ def print_banner():
     print("""
 ========================================================================
          WORDS & THOUGHTFUL TONE: INSTANT PUBLISH ENGINE
-    Instagram (@thoughtful.tone) & Facebook Page (WordsApp)
+    Instagram (@wordsofficialapp) & Facebook Page (WordsApp)
 ========================================================================
 """)
 
@@ -90,7 +90,7 @@ def main():
         f"\"{quote_text}\"\n\n"
         f"Perspective is everything. Keep daily high-impact wisdom right on your home screen with Words.\n\n"
         f"Words — Daily Quotes & Lockscreen Widget. Link in bio to download.\n\n"
-        f"#thoughtfultone #wordsapp #mindset #stoicism #discipline #dailyquotes #focus"
+        f"#wordsofficialapp #wordsapp #mindset #stoicism #discipline #dailyquotes #focus"
     )
 
     # 5. Dual Publish to Instagram and Facebook Page

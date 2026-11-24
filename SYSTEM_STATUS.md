@@ -1,8 +1,8 @@
 # Words & Thoughtful Tone: Live Control Center
 
 > **System Health:** HEALTHY 🟢  
-> **Last Heartbeat:** `2026-11-24 02:49 PM IST`  
-> **Instagram Profile:** [@thoughtful.tone](https://www.instagram.com/thoughtful.tone/)  
+> **Last Heartbeat:** `2026-11-24 03:53 PM IST`  
+> **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
 ---
@@ -15,8 +15,8 @@
 | **Next Due Post** | `2026-11-24 06:16 PM IST` | Indian peak slot |
 | **Total Published** | **5 Reels** | Zero duplicate content |
 | **Failed Runs** | `0` | Automatic retry active |
-| **Google Drive Quotes Vault** | **499 Unused** / 500 | ~249 days autonomous runway |
-| **Google Drive Audio Vault** | **105 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
+| **Google Drive Quotes Vault** | **498 Unused** / 500 | ~249 days autonomous runway |
+| **Google Drive Audio Vault** | **201 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
