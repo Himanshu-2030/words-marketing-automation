@@ -24,6 +24,8 @@ credentials/
 *.mp3
 *.flac
 *.m4a
+*.aac
+*.ogg
 
 # Output videos and temporary media
 data/videos/*.mp4
