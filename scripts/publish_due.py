@@ -40,6 +40,14 @@ def main():
         if new_ids:
             print(f"Refilled queue with {len(new_ids)} new scheduled Reels.")
 
+    # 4. Update status telemetry in Google Drive and repo
+    try:
+        from core.system_monitor import sync_status_to_drive_and_repo
+        sync_status_to_drive_and_repo()
+        print("Updated live SYSTEM_STATUS in Google Drive and repo.")
+    except Exception as e:
+        print(f"Note: Status sync notice: {e}")
+
 
 if __name__ == "__main__":
     main()

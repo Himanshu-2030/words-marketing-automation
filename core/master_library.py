@@ -80,15 +80,24 @@ class MasterQuoteLibrary:
 
     def get_next_quote_for_reel(self) -> Optional[Dict[str, Any]]:
         """
-        Pulls the next approved, unused quote for an upcoming Instagram Reel.
+        Pulls the next approved, unused quote for an upcoming Instagram Reel,
+        strictly ensuring it is neither marked used in Google Sheets nor already queued/scheduled.
         """
+        try:
+            from database.db import get_connection
+            with get_connection() as conn:
+                scheduled_ids = {row[0] for row in conn.execute("SELECT quote_id FROM posts WHERE quote_id IS NOT NULL").fetchall()}
+        except Exception:
+            scheduled_ids = set()
+
         quotes = self.fetch_all_quotes()
         for q in quotes:
+            qid = q.get("ID")
             approved = q.get("Approved_For_Reels", "").upper() == "TRUE"
             used = q.get("Used_On_IG", "").upper() == "TRUE"
-            if approved and not used:
+            if approved and not used and qid not in scheduled_ids:
                 return {
-                    "id": q.get("ID"),
+                    "id": qid,
                     "quote": q.get("Quote"),
                     "author": q.get("Author", "Words"),
                     "category": q.get("Category", "Mental toughness"),

@@ -20,6 +20,33 @@ from core.notifier import Notifier
 from core.master_library import MasterQuoteLibrary
 
 
+def get_next_ist_slots(count: int = 14, start_after: Optional[datetime] = None) -> List[datetime]:
+    """
+    Computes consecutive peak Indian engagement publishing slots:
+    - Morning Mindset Slot: 08:30 AM IST (03:00 UTC)
+    - Evening Reflection Slot: 10:00 PM IST (16:30 UTC)
+    """
+    now_utc = start_after or datetime.utcnow()
+    ist_offset = timedelta(hours=5, minutes=30)
+    current_ist = now_utc + ist_offset
+
+    slots_utc = []
+    check_day = current_ist.date()
+
+    while len(slots_utc) < count:
+        morning_slot = datetime(check_day.year, check_day.month, check_day.day, 8, 30, 0)
+        evening_slot = datetime(check_day.year, check_day.month, check_day.day, 22, 0, 0)
+
+        if morning_slot > current_ist and len(slots_utc) < count:
+            slots_utc.append(morning_slot - ist_offset)
+        if evening_slot > current_ist and len(slots_utc) < count:
+            slots_utc.append(evening_slot - ist_offset)
+
+        check_day += timedelta(days=1)
+
+    return slots_utc
+
+
 class MarketingScheduler:
     """
     Orchestrates automated batch generation, scheduling calendar,
@@ -87,8 +114,8 @@ class MarketingScheduler:
 
     def schedule_batch(self, count: int = 14, interval_hours: int = 12) -> List[str]:
         """
-        Generates and schedules a batch of Reels spaced by interval_hours.
-        E.g., count=14, interval_hours=12 schedules 1 week of content (2 reels per day).
+        Generates and schedules a batch of Reels targeting peak Indian viewing times:
+        Morning 08:30 AM IST and Night 10:00 PM IST.
         """
         # Find the latest scheduled post to append to
         with get_connection() as conn:
@@ -96,14 +123,14 @@ class MarketingScheduler:
                 "SELECT scheduled_for FROM posts WHERE status = 'scheduled' ORDER BY scheduled_for DESC LIMIT 1"
             ).fetchone()
 
+        start_after = None
         if row and row["scheduled_for"]:
-            start_time = datetime.strptime(row["scheduled_for"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=interval_hours)
-        else:
-            start_time = datetime.utcnow() + timedelta(minutes=10)
+            start_after = datetime.strptime(row["scheduled_for"], "%Y-%m-%d %H:%M:%S")
+
+        slots = get_next_ist_slots(count=count, start_after=start_after)
 
         created_post_ids = []
-        for i in range(count):
-            sched_time = start_time + timedelta(hours=i * interval_hours)
+        for sched_time in slots:
             post_id = self.generate_and_schedule_reel(sched_time)
             created_post_ids.append(post_id)
 
