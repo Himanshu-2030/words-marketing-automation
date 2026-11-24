@@ -52,7 +52,7 @@ class MarketingScheduler:
         full_caption = f"{hook}\n\n{quote}\n\n{caption}\n\n{cta}\n\n{hashtags}"
 
         # 2. Render 9:16 Reel Video
-        video_path = render_reel_video(
+        video_path, cover_path = render_reel_video(
             post_id=post_id,
             quote=quote,
             hook=hook,

@@ -163,3 +163,88 @@ class MasterQuoteLibrary:
 
         log_event("INFO", "master_library", f"Synced {len(app_items)} quotes to Words App at {app_quotes_json_path}")
         return len(app_items)
+
+    def append_quotes(self, new_quotes: List[Dict[str, Any]]) -> int:
+        """
+        Appends a batch of newly crafted quotes to the Master Google Sheet in Google Drive.
+        """
+        if not self.service or not self.sheet_id or not new_quotes:
+            return 0
+
+        existing = self.fetch_all_quotes()
+        fieldnames = ['ID', 'Quote', 'Author', 'Category', 'Tone', 'Hook', 'Approved_For_Reels', 'Used_On_IG', 'Used_At', 'In_Words_App', 'IG_Post_ID']
+
+        # Determine next ID
+        max_num = 0
+        for q in existing:
+            qid = q.get("ID", "")
+            if qid.startswith("Q-"):
+                try:
+                    num = int(qid.split("-")[1])
+                    if num > max_num:
+                        max_num = num
+                except (ValueError, IndexError):
+                    pass
+
+        rows_to_add = []
+        for i, nq in enumerate(new_quotes, start=1):
+            next_id = f"Q-{max_num + i:04d}"
+            rows_to_add.append({
+                "ID": next_id,
+                "Quote": nq.get("quote", "").strip(),
+                "Author": nq.get("author", "Words"),
+                "Category": nq.get("category", "Mindset"),
+                "Tone": nq.get("tone", "Direct"),
+                "Hook": nq.get("hook", ""),
+                "Approved_For_Reels": "TRUE",
+                "Used_On_IG": "FALSE",
+                "Used_At": "",
+                "In_Words_App": "TRUE",
+                "IG_Post_ID": ""
+            })
+
+        all_quotes = existing + rows_to_add
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(all_quotes)
+
+        media = MediaIoBaseUpload(io.BytesIO(output.getvalue().encode("utf-8")), mimetype="text/csv", resumable=False)
+        self.service.files().update(fileId=self.sheet_id, media_body=media).execute()
+        log_event("INFO", "master_library", f"Appended {len(rows_to_add)} new quotes to Master Google Sheet. Total: {len(all_quotes)}")
+        return len(rows_to_add)
+
+    def replace_all_quotes(self, quotes: List[Dict[str, Any]]) -> int:
+        """
+        Replaces all rows in the Master Google Sheet with a clean, curated set.
+        """
+        if not self.service or not self.sheet_id:
+            return 0
+
+        fieldnames = ['ID', 'Quote', 'Author', 'Category', 'Tone', 'Hook', 'Approved_For_Reels', 'Used_On_IG', 'Used_At', 'In_Words_App', 'IG_Post_ID']
+        rows = []
+        for i, q in enumerate(quotes, start=1):
+            rows.append({
+                "ID": f"Q-{i:04d}",
+                "Quote": q.get("quote", "").strip(),
+                "Author": q.get("author", "Words"),
+                "Category": q.get("category", "Mindset"),
+                "Tone": q.get("tone", "Direct"),
+                "Hook": q.get("hook", ""),
+                "Approved_For_Reels": "TRUE",
+                "Used_On_IG": "FALSE",
+                "Used_At": "",
+                "In_Words_App": "TRUE",
+                "IG_Post_ID": ""
+            })
+
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+        media = MediaIoBaseUpload(io.BytesIO(output.getvalue().encode("utf-8")), mimetype="text/csv", resumable=False)
+        self.service.files().update(fileId=self.sheet_id, media_body=media).execute()
+        log_event("INFO", "master_library", f"Replaced Master Google Sheet with {len(rows)} curated quotes.")
+        return len(rows)
+

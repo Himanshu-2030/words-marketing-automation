@@ -51,9 +51,10 @@ class InstagramPublisher:
         except Exception as e:
             return False, f"Connection failed: {str(e)}"
 
-    def create_reel_container(self, video_url: str, caption: str) -> str:
+    def create_reel_container(self, video_url: str, caption: str, cover_url: Optional[str] = None) -> str:
         """
         Step 1: Creates an Instagram Reel container item with the public video URL.
+        Includes thumb_offset and optional cover_url to guarantee the grid thumbnail is never black.
         """
         url = f"{self.base_url}/{self.account_id}/media"
         payload = {
@@ -61,8 +62,11 @@ class InstagramPublisher:
             "video_url": video_url,
             "caption": caption,
             "share_to_feed": "true",
+            "thumb_offset": "1000",  # 1.0s into the video: guarantees visible quote text on cover
             "access_token": self.access_token
         }
+        if cover_url:
+            payload["cover_url"] = cover_url
 
         resp = requests.post(url, data=payload, timeout=30)
         data = resp.json()

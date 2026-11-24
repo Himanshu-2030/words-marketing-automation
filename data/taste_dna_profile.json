@@ -1,0 +1,83 @@
+{
+  "seeds": [
+    {
+      "title": "ICARUS",
+      "artist": "Tony Ann",
+      "genre": "Neoclassical Piano",
+      "tempo": "112 BPM",
+      "key": "D minor",
+      "dna": {
+        "lead_instrument": "Concert Grand Piano (Steinway Model D)",
+        "technique": "Rapid 16th-note arpeggiated broken chords, dynamic velocity accents, rolling left-hand octaves",
+        "emotion": "Melancholic urgency, soaring ambition, poignant resolution",
+        "acoustics": "Slightly wet hall reverb, intimate close-mic key strike texture, high dynamic range"
+      }
+    },
+    {
+      "title": "Arrival of the Birds",
+      "artist": "The Cinematic Orchestra / Prague Philharmonic",
+      "genre": "Cinematic Strings",
+      "tempo": "76 BPM",
+      "key": "G minor / B flat major",
+      "dna": {
+        "lead_instrument": "Orchestral String Section (Violins, Violas, Deep Cellos)",
+        "technique": "Slow hypnotic ostinato crescendo, cascading overlapping string layers, dramatic emotional swell",
+        "emotion": "Transcendent wonder, bittersweet triumph, goosebump-inducing awe",
+        "acoustics": "Vast cathedral concert hall, expansive stereo width, soaring acoustic tail"
+      }
+    },
+    {
+      "title": "RAIN",
+      "artist": "Tony Ann",
+      "genre": "Neoclassical Piano",
+      "tempo": "88 BPM",
+      "key": "F minor",
+      "dna": {
+        "lead_instrument": "Upright Felt Piano with subtle mechanical dampening",
+        "technique": "Gentle cascading arpeggios mimicking water droplets, sustained pedal wash, tender rubato phrasing",
+        "emotion": "Quiet late-night introspection, therapeutic solace, gentle melancholy",
+        "acoustics": "Intimate studio room, soft felt damper texture, gentle high-end presence"
+      }
+    },
+    {
+      "title": "One Last Time",
+      "artist": "Jurrivh",
+      "genre": "Emotional Minimalist Piano",
+      "tempo": "80 BPM",
+      "key": "A minor",
+      "dna": {
+        "lead_instrument": "Warm Grand Piano",
+        "technique": "Sparse minor chord voicings, long sustaining bass roots, delicate upper-register melody",
+        "emotion": "Deep nostalgia, letting go, acceptance of impermanence",
+        "acoustics": "Spacious ambient reverb, subtle analog tape saturation, warm mid-range"
+      }
+    },
+    {
+      "title": "Ishq",
+      "artist": "Faheem Abdullah, Rauhan Malik, Amir Ameer",
+      "genre": "Soulful Melancholic Acoustic",
+      "tempo": "84 BPM",
+      "key": "E minor",
+      "dna": {
+        "lead_instrument": "Fingerstyle Acoustic Guitar & Subtle Atmospheric Pad",
+        "technique": "Intricate fingerpicking, gentle bass hammer-ons, emotive pauses, soulful melodic contour",
+        "emotion": "Timeless longing, raw devotion, grounding peace",
+        "acoustics": "Organic wooden guitar resonance, natural stereo separation, warm room warmth"
+      }
+    },
+    {
+      "title": "Dil Kyun Yeh Mera",
+      "artist": "K.K.",
+      "genre": "Nostalgic Acoustic Indie",
+      "tempo": "92 BPM",
+      "key": "C major / A minor",
+      "dna": {
+        "lead_instrument": "Nylon & Steel String Acoustic Guitar with gentle ambient warmth",
+        "technique": "Syncopated rhythmic fingerpicking, emotive chord transitions, poignant melodic cadence",
+        "emotion": "Vulnerable nostalgia, tender optimism, bittersweet reflection",
+        "acoustics": "Crisp acoustic transients, wide stereo image, warm vintage console warmth"
+      }
+    }
+  ],
+  "custom_tracks": []
+}

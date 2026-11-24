@@ -17,9 +17,17 @@ credentials/
 *.json
 !database/*.json
 !fallback_content/*.json
+!data/taste_dna_profile.json
+
+# Audio and large model caches
+*.wav
+*.mp3
+*.flac
+*.m4a
 
 # Output videos and temporary media
 data/videos/*.mp4
+data/videos/*.png
 data/temp/
 *.mp4
 

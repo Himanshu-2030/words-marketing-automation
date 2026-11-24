@@ -28,6 +28,7 @@ STORAGE_PROVIDER = os.getenv("STORAGE_PROVIDER", "google_drive").lower().strip()
 GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON = os.getenv("GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON", "").strip()
 GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE", "credentials/google_service_account.json").strip()
 GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID", "").strip()
+GOOGLE_DRIVE_AUDIO_FOLDER_ID = os.getenv("GOOGLE_DRIVE_AUDIO_FOLDER_ID", "1kH1IKlOB62xCZaVI290gGDRKNuVww_hF").strip()
 
 # Cloudflare R2 Storage Settings (Optional)
 CLOUDFLARE_R2_ACCOUNT_ID = os.getenv("CLOUDFLARE_R2_ACCOUNT_ID", "").strip()
@@ -46,17 +47,23 @@ APP_TAGLINE = os.getenv("APP_TAGLINE", "Wisdom and focus, right where you look."
 APP_PLAYSTORE_URL = os.getenv("APP_PLAYSTORE_URL", "https://play.google.com/store/apps/details?id=com.auren.words")
 APP_WEBSITE_URL = os.getenv("APP_WEBSITE_URL", "https://words.auren.app")
 
-# 6. Video Specifications
+# Video Specifications
 VIDEO_WIDTH = int(os.getenv("VIDEO_WIDTH", "1080"))
 VIDEO_HEIGHT = int(os.getenv("VIDEO_HEIGHT", "1920"))
 VIDEO_FPS = int(os.getenv("VIDEO_FPS", "30"))
 VIDEO_DURATION_SECONDS = int(os.getenv("VIDEO_DURATION_SECONDS", "7"))
-VIDEO_BACKGROUND_COLOR = os.getenv("VIDEO_BACKGROUND_COLOR", "#060606")
+VIDEO_BACKGROUND_COLOR = os.getenv("VIDEO_BACKGROUND_COLOR", "#000000")
 VIDEO_TEXT_COLOR = os.getenv("VIDEO_TEXT_COLOR", "#FFFFFF")
 
-# Asset Paths
-FONT_PATH = BASE_DIR / os.getenv("FONT_PATH", "assets/fonts/Georgia.ttf")
-BRAND_FONT_PATH = BASE_DIR / os.getenv("BRAND_FONT_PATH", "assets/fonts/DinAlternate.ttf")
+# Asset Paths (Livvic Normal Italic as the Core Brand Typography)
+LIVVIC_BOLD_ITALIC_PATH = BASE_DIR / "assets/fonts/Livvic-BoldItalic.ttf"
+LIVVIC_ITALIC_PATH = BASE_DIR / "assets/fonts/Livvic-Italic.ttf"
+LIVVIC_SEMIBOLD_ITALIC_PATH = BASE_DIR / "assets/fonts/Livvic-SemiBoldItalic.ttf"
+LIVVIC_REGULAR_PATH = BASE_DIR / "assets/fonts/Livvic-Regular.ttf"
+LIVVIC_BOLD_PATH = BASE_DIR / "assets/fonts/Livvic-Bold.ttf"
+
+FONT_PATH = LIVVIC_ITALIC_PATH
+BRAND_FONT_PATH = LIVVIC_SEMIBOLD_ITALIC_PATH
 APP_ICON_PATH = BASE_DIR / os.getenv("APP_ICON_PATH", "assets/branding/app_icon.png")
 AUDIO_PATH = BASE_DIR / "assets/audio/ambient_default.mp3"
 FALLBACK_QUOTES_PATH = BASE_DIR / "fallback_content/curated_quotes.json"
