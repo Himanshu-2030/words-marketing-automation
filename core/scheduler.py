@@ -1,4 +1,5 @@
 import uuid
+import random
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 
@@ -22,29 +23,42 @@ from core.master_library import MasterQuoteLibrary
 
 def get_next_ist_slots(count: int = 14, start_after: Optional[datetime] = None) -> List[datetime]:
     """
-    Computes consecutive peak Indian engagement publishing slots:
-    - Morning Mindset Slot: 08:30 AM IST (03:00 UTC)
-    - Evening Reflection Slot: 10:00 PM IST (16:30 UTC)
+    Computes consecutive organic human publishing slots matching founder preferences:
+    - Avoids early mornings (strictly no 8:00 AM or 9:00 AM).
+    - Varied day/evening windows (11:00 AM, 12:00 PM, 02:00 PM, 06:00 PM, 07:00 PM).
+    - Mostly night slots around 10:00 PM and 11:00 PM (peak reflection & scrolling).
+    - Natural minute jitter (e.g. 10:14 PM, 11:28 PM, 02:18 PM) for organic algorithm performance.
     """
     now_utc = start_after or datetime.utcnow()
     ist_offset = timedelta(hours=5, minutes=30)
     current_ist = now_utc + ist_offset
 
-    slots_utc = []
+    daytime_hours = [11, 12, 14, 18, 19]
+    night_hours = [22, 22, 22, 23, 23]  # Weighted heavily to 10pm & 11pm
+
+    slots_ist = []
     check_day = current_ist.date()
 
-    while len(slots_utc) < count:
-        morning_slot = datetime(check_day.year, check_day.month, check_day.day, 8, 30, 0)
-        evening_slot = datetime(check_day.year, check_day.month, check_day.day, 22, 0, 0)
+    while len(slots_ist) < count:
+        # Day / Evening slot with natural jitter
+        h_day = random.choice(daytime_hours)
+        m_day = random.randint(8, 45)
+        slot1 = datetime(check_day.year, check_day.month, check_day.day, h_day, m_day, 0)
 
-        if morning_slot > current_ist and len(slots_utc) < count:
-            slots_utc.append(morning_slot - ist_offset)
-        if evening_slot > current_ist and len(slots_utc) < count:
-            slots_utc.append(evening_slot - ist_offset)
+        # Night slot (mostly 10pm / 11pm) with natural jitter
+        h_night = random.choice(night_hours)
+        m_night = random.randint(5, 45)
+        slot2 = datetime(check_day.year, check_day.month, check_day.day, h_night, m_night, 0)
+
+        if slot1 > current_ist and len(slots_ist) < count:
+            slots_ist.append(slot1)
+        if slot2 > current_ist and len(slots_ist) < count:
+            slots_ist.append(slot2)
 
         check_day += timedelta(days=1)
 
-    return slots_utc
+    slots_ist.sort()
+    return [s - ist_offset for s in slots_ist]
 
 
 class MarketingScheduler:

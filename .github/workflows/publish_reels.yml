@@ -2,11 +2,11 @@ name: Publish Due Instagram Reels
 
 on:
   schedule:
-    # Runs twice daily at Indian peak engagement hours:
-    # 1. 08:30 AM IST (03:00 UTC) - Morning wake-up & mindset commute
-    # 2. 10:00 PM IST (16:30 UTC) - Evening reflection & prime night scrolling
-    - cron: '0 3 * * *'
-    - cron: '30 16 * * *'
+    # Runs every 30 minutes during Indian active hours (10:30 AM - 11:30 PM IST)
+    # Automatically triggers whenever an organic scheduled slot arrives:
+    # Midday (11am, 12pm, 2pm), Evening (6pm, 7pm), and Night (10pm, 11pm).
+    # Early mornings (8am, 9am) and late midnight hours are avoided.
+    - cron: '*/30 5-18 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub web / mobile UI
 
 permissions:

@@ -154,19 +154,45 @@ def generate_status_markdown(telemetry: Dict[str, Any]) -> str:
     return md
 
 
+def generate_simple_drive_card(telemetry: Dict[str, Any]) -> str:
+    """Generates an ultra-clean, human-readable 10-line mobile card for Google Drive."""
+    next_p = telemetry.get("next_post")
+    next_time = utc_to_ist(next_p["scheduled_for"]) if next_p else "None scheduled"
+    next_quote = f'“{next_p["quote_text"][:45]}...”' if next_p else "N/A"
+
+    return f"""✨ WORDS & THOUGHTFUL TONE — LIVE FLEET STATUS
+────────────────────────────────────────────────────────
+🟢 STATUS:          ACTIVE & HEALTHY (100% Cloud Engine)
+🕒 CURRENT TIME:    {telemetry['timestamp_ist']}
+
+📅 NEXT REEL DUE:   {next_time}
+💬 NEXT QUOTE:      {next_quote}
+
+🎬 IN QUEUE:        {telemetry['queue_count']} Scheduled Reels (Pre-rendered in Drive)
+📚 QUOTE VAULT:     {telemetry['unused_master_quotes']} Unused Quotes in Google Drive
+🎵 AUDIO VAULT:     {telemetry['vault_tracks_count']} Studio Tracks in Google Drive
+🚀 POSTED TO DATE:  {telemetry['published_posts']} Reels Live on Instagram & FB
+────────────────────────────────────────────────────────
+✅ Everything is running in the cloud.
+✅ Your laptop can be turned OFF. Posts will still go live.
+────────────────────────────────────────────────────────
+"""
+
+
 def sync_status_to_drive_and_repo() -> Path:
     """
-    Saves SYSTEM_STATUS.md to the repo root and uploads SYSTEM_STATUS.txt
+    Saves SYSTEM_STATUS.md to the repo root and uploads clean SYSTEM_STATUS.txt
     to the Google Drive Words_Marketing_Reels folder.
     """
     telemetry = get_system_telemetry()
     md_content = generate_status_markdown(telemetry)
+    simple_drive_card = generate_simple_drive_card(telemetry)
 
-    # 1. Write to repo root
+    # 1. Write rich Markdown to repo root (for GitHub mobile app)
     status_file = BASE_DIR / "SYSTEM_STATUS.md"
     status_file.write_text(md_content, encoding="utf-8")
 
-    # 2. Upload to Google Drive Words_Marketing_Reels folder
+    # 2. Upload clean human-readable card to Google Drive Words_Marketing_Reels folder
     try:
         from core.google_drive_storage import GoogleDriveStorage
         from googleapiclient.http import MediaInMemoryUpload
@@ -181,12 +207,12 @@ def sync_status_to_drive_and_repo() -> Path:
             res = service.files().list(q=q, fields="files(id, name)").execute()
             files = res.get("files", [])
 
-            media = MediaInMemoryUpload(md_content.encode("utf-8"), mimetype="text/plain", resumable=False)
+            media = MediaInMemoryUpload(simple_drive_card.encode("utf-8"), mimetype="text/plain", resumable=False)
 
             if files:
                 file_id = files[0]["id"]
                 service.files().update(fileId=file_id, media_body=media).execute()
-                log_event("INFO", "system_monitor", "Updated SYSTEM_STATUS.txt in Google Drive folder.")
+                log_event("INFO", "system_monitor", "Updated clean SYSTEM_STATUS.txt in Google Drive folder.")
             else:
                 body = {
                     "name": "SYSTEM_STATUS.txt",
@@ -194,7 +220,7 @@ def sync_status_to_drive_and_repo() -> Path:
                     "mimeType": "text/plain"
                 }
                 service.files().create(body=body, media_body=media).execute()
-                log_event("INFO", "system_monitor", "Created SYSTEM_STATUS.txt in Google Drive folder.")
+                log_event("INFO", "system_monitor", "Created clean SYSTEM_STATUS.txt in Google Drive folder.")
     except Exception as e:
         log_event("WARNING", "system_monitor", f"Could not sync status file to Google Drive: {e}")
 

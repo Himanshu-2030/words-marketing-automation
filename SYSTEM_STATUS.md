@@ -1,7 +1,7 @@
 # Words & Thoughtful Tone: Live Control Center
 
 > **System Health:** HEALTHY 🟢  
-> **Last Heartbeat:** `2026-11-24 02:32 PM IST`  
+> **Last Heartbeat:** `2026-11-24 02:49 PM IST`  
 > **Instagram Profile:** [@thoughtful.tone](https://www.instagram.com/thoughtful.tone/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -12,7 +12,7 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Active Queue Depth** | **14 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-11-24 10:00 PM IST` | Indian peak slot |
+| **Next Due Post** | `2026-11-24 06:16 PM IST` | Indian peak slot |
 | **Total Published** | **5 Reels** | Zero duplicate content |
 | **Failed Runs** | `0` | Automatic retry active |
 | **Google Drive Quotes Vault** | **499 Unused** / 500 | ~249 days autonomous runway |
@@ -22,7 +22,7 @@
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-11-24 10:00 PM IST`
+- **Target Time:** `2026-11-24 06:16 PM IST`
 - **Quote:** “You don't need everyone to get you. You just need the right ones to stay.”
 
 ### Last Successfully Published
@@ -36,13 +36,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-11-24 10:00 PM IST` | “You don't need everyone to get you. You just need the r...” |
-| `2026-11-25 08:30 AM IST` | “The mask is exhausting. The truth is freeing. Your call...” |
-| `2026-11-25 10:00 PM IST` | “The energy you spend pretending? Spend it being you ins...” |
-| `2026-11-26 08:30 AM IST` | “Not everyone will like the real you. Good. That's calle...” |
-| `2026-11-26 10:00 PM IST` | “Your value isn't negotiated in other people's opinions.” |
-| `2026-11-27 08:30 AM IST` | “If they can't handle your messy days, they don't earn y...” |
-| `2026-11-27 10:00 PM IST` | “You're not 'too much.' You're just not for them. That's...” |
+| `2026-11-24 06:16 PM IST` | “You don't need everyone to get you. You just need the r...” |
+| `2026-11-24 10:08 PM IST` | “The mask is exhausting. The truth is freeing. Your call...” |
+| `2026-11-25 12:45 PM IST` | “The energy you spend pretending? Spend it being you ins...” |
+| `2026-11-25 10:30 PM IST` | “Not everyone will like the real you. Good. That's calle...” |
+| `2026-11-26 07:12 PM IST` | “Your value isn't negotiated in other people's opinions.” |
+| `2026-11-26 11:35 PM IST` | “If they can't handle your messy days, they don't earn y...” |
+| `2026-11-27 11:40 AM IST` | “You're not 'too much.' You're just not for them. That's...” |
 
 
 ---

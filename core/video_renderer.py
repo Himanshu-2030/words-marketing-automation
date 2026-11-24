@@ -123,8 +123,14 @@ def create_quote_poster(
     struct = parse_quote_structure(quote)
     layout = layout_override or struct.get("layout", "left_editorial")
 
-    max_width = VIDEO_WIDTH - 280  # 140px margins left and right
-    margin_left = 140
+    # Layout Bounds: Generous right margin (240px) to prevent overlapping with Instagram Reels
+    # interaction icons (Like, Comment, Share, Audio Disc), and Left margin (130px).
+    margin_left = 130
+    margin_right = 240
+    max_width = VIDEO_WIDTH - margin_left - margin_right  # 710px safe text column
+
+    # Vertical Anchor: Positioned slightly below center (+80px) for natural human eye level
+    vertical_offset = 80
 
     if layout == "hero_word" and "lead" in struct:
         # Style A: Hero Opener / Stature Word (e.g. 'What', 'Travel,', 'Sometimes,', 'Be')
@@ -142,7 +148,7 @@ def create_quote_poster(
 
         line_h = 76
         total_h = hero_h + 24 + (len(body_lines) * line_h)
-        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) - 40
+        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) + vertical_offset
 
         # Draw hero word
         draw.text((margin_left, start_y), hero_word, fill=(255, 255, 255, 255), font=hero_font)
@@ -171,7 +177,7 @@ def create_quote_poster(
             if i > 0:
                 total_h += stanza_gap
 
-        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) - 30
+        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) + vertical_offset
 
         curr_y = start_y
         for i, block in enumerate(all_blocks):
@@ -191,7 +197,7 @@ def create_quote_poster(
         lines = wrap_text_into_lines(quote, body_font, max_width, draw)
 
         total_h = len(lines) * line_h
-        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) - 30
+        start_y = (VIDEO_HEIGHT // 2) - (total_h // 2) + vertical_offset
 
         curr_y = start_y
         for line in lines:
