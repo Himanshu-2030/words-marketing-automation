@@ -86,6 +86,8 @@ def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
                 return random.choice(tracks)
 
     all_tracks = get_all_vault_tracks()
+    if not all_tracks:
+        all_tracks = sync_audio_vault_from_drive()
     return random.choice(all_tracks) if all_tracks else None
 
 
