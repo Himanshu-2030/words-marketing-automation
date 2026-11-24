@@ -144,7 +144,6 @@ class InstagramPublisher:
         Container creation -> Polling -> Final publication.
         """
         if not self.is_configured():
-            # In simulation / dry run mode when tokens are empty
             simulated_media_id = f"simulated_ig_{int(time.time())}"
             log_event("INFO", "instagram_publisher", f"[DRY RUN] Simulated publishing of reel -> {simulated_media_id}")
             return simulated_media_id
@@ -153,3 +152,52 @@ class InstagramPublisher:
         self.poll_container_status(container_id)
         media_id = self.publish_container(container_id)
         return media_id
+
+    def create_story_container(self, video_url: Optional[str] = None, image_url: Optional[str] = None) -> str:
+        """
+        Creates an Instagram Story container for vertical video or high-res image.
+        """
+        url = f"{self.base_url}/{self.account_id}/media"
+        payload = {
+            "media_type": "STORIES",
+            "access_token": self.access_token
+        }
+        if video_url:
+            payload["video_url"] = video_url
+        elif image_url:
+            payload["image_url"] = image_url
+        else:
+            raise ValueError("Either video_url or image_url must be provided for a Story.")
+
+        resp = requests.post(url, data=payload, timeout=30)
+        data = resp.json()
+
+        if resp.status_code != 200 or "id" not in data:
+            error = data.get("error", {})
+            err_msg = f"Failed to create Story container: {error.get('message', resp.text)}"
+            log_event("ERROR", "instagram_publisher", err_msg)
+            raise RuntimeError(err_msg)
+
+        container_id = data["id"]
+        log_event("INFO", "instagram_publisher", f"Created Story container {container_id}")
+        return container_id
+
+    def publish_story(self, video_url: Optional[str] = None, image_url: Optional[str] = None) -> str:
+        """
+        Publishes an Instagram Story (video or image) automatically.
+        Also automatically syndicates to linked Facebook Page Stories.
+        """
+        if not self.is_configured():
+            simulated_id = f"simulated_story_{int(time.time())}"
+            log_event("INFO", "instagram_publisher", f"[DRY RUN] Simulated Story publishing -> {simulated_id}")
+            return simulated_id
+
+        container_id = self.create_story_container(video_url=video_url, image_url=image_url)
+        if video_url:
+            self.poll_container_status(container_id)
+        else:
+            time.sleep(3)
+
+        story_id = self.publish_container(container_id)
+        log_event("INFO", "instagram_publisher", f"Successfully published Story! ID: {story_id}")
+        return story_id

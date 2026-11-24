@@ -93,27 +93,35 @@ def main():
         f"#wordsofficialapp #wordsapp #mindset #stoicism #discipline #dailyquotes #focus"
     )
 
-    # 5. Dual Publish to Instagram and Facebook Page
-    print("\n🚀 Publishing simultaneously to Instagram and Facebook Page...")
+    # 5. Triple Publish to Instagram Reels, Facebook Page, and Stories
+    print("\n🚀 Publishing to Instagram Reels, Facebook Page, and Stories...")
     ig_pub = InstagramPublisher()
     fb_pub = FacebookPublisher()
 
     ig_media_id = None
     fb_video_id = None
+    story_id = None
 
-    # Instagram
+    # Instagram Reel
     try:
         ig_media_id = ig_pub.publish_reel(video_url=storage_url, caption=full_caption)
         print(f"   ✅ Instagram Reel published successfully! Media ID: {ig_media_id}")
     except Exception as e:
-        print(f"   ⚠️  Instagram publishing failed: {e}")
+        print(f"   ⚠️  Instagram Reel publishing failed: {e}")
 
-    # Facebook Page
+    # Facebook Page Reel
     try:
         fb_video_id = fb_pub.publish_video(video_url=storage_url, title=hook, description=full_caption)
         print(f"   ✅ Facebook Page Reel published successfully! Video ID: {fb_video_id}")
     except Exception as e:
         print(f"   ⚠️  Facebook publishing failed: {e}")
+
+    # Instagram Story (also cross-posts to Facebook Story)
+    try:
+        story_id = ig_pub.publish_story(video_url=storage_url)
+        print(f"   ✅ Instagram Story published successfully! Story ID: {story_id}")
+    except Exception as e:
+        print(f"   ⚠️  Story publishing notice: {e}")
 
     # 6. Mark quote as used in Google Sheet
     if ig_media_id or fb_video_id:

@@ -188,6 +188,14 @@ class MarketingScheduler:
             except Exception as e:
                 errors.append(f"FB: {str(e)}")
 
+            # 3. Publish to Instagram & Facebook Stories automatically
+            ig_story_id = None
+            try:
+                ig_story_id = self.publisher.publish_story(video_url=storage_url)
+                log_event("INFO", "scheduler", f"Story published for {post_id}: {ig_story_id}")
+            except Exception as e:
+                log_event("WARNING", "scheduler", f"Story notice for {post_id}: {e}")
+
             now_iso = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
 
             if ig_media_id or fb_video_id:
