@@ -1,21 +1,28 @@
 """
-System Monitor & Mobile Visibility Suite for Words & Thoughtful Tone.
+System Monitor & Mobile Visibility Suite for Words.
 Provides 100% free, real-time mobile observability and founder telemetry:
-1. Generates local and cloud status reports (IST timestamps, queue depth, next post time).
-2. Syncs status to Google Drive (visible in the Google Drive mobile app).
-3. Formats rich mobile Markdown for GitHub mobile app.
-4. Checks health diagnostics (Meta API, Google Drive, FFmpeg, Audio Vault).
+1. Performs real-time API diagnostic checks (Meta Instagram & Facebook credentials).
+2. Detects overdue posts, failed retries, and queue depletion.
+3. Dynamically reports truthful system health (HEALTHY, WARNING, or ERROR).
+4. Syncs status to Google Drive (visible in the Google Drive mobile app).
+5. Formats rich mobile Markdown for GitHub mobile app.
 """
 
 import os
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
+
+# Ensure project root is in sys.path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from config.settings import BASE_DIR, GOOGLE_DRIVE_FOLDER_ID
 from database.db import get_connection, get_scheduled_queue_count, log_event
 from core.master_library import MasterQuoteLibrary
 from core.audio_engine import get_all_vault_tracks
+from core.instagram_publisher import InstagramPublisher
+from core.facebook_publisher import FacebookPublisher
 
 
 def utc_to_ist(utc_str_or_dt) -> str:
@@ -34,13 +41,34 @@ def utc_to_ist(utc_str_or_dt) -> str:
 
 
 def get_system_telemetry() -> Dict[str, Any]:
-    """Compiles comprehensive real-time system metrics."""
+    """Compiles comprehensive real-time system metrics with live API and schedule verification."""
     with get_connection() as conn:
         # Total counts
         total_posts = conn.execute("SELECT count(*) FROM posts").fetchone()[0]
         published_posts = conn.execute("SELECT count(*) FROM posts WHERE status = 'published'").fetchone()[0]
         failed_posts = conn.execute("SELECT count(*) FROM posts WHERE status = 'failed'").fetchone()[0]
-        
+
+        # Check for overdue scheduled posts (due > 30 minutes ago but still not published)
+        overdue_rows = conn.execute(
+            """
+            SELECT id, quote_text, scheduled_for, retry_count, last_error
+            FROM posts
+            WHERE status = 'scheduled'
+              AND scheduled_for <= datetime('now', '-30 minutes')
+            ORDER BY scheduled_for ASC
+            """
+        ).fetchall()
+
+        # Check for any post with retries or recent errors
+        recent_error_row = conn.execute(
+            """
+            SELECT id, quote_text, last_error, retry_count
+            FROM posts
+            WHERE last_error IS NOT NULL AND last_error != ''
+            ORDER BY id DESC LIMIT 1
+            """
+        ).fetchone()
+
         # Next scheduled post
         next_post = conn.execute(
             "SELECT id, quote_text, scheduled_for FROM posts WHERE status = 'scheduled' ORDER BY scheduled_for ASC LIMIT 1"
@@ -58,7 +86,26 @@ def get_system_telemetry() -> Dict[str, Any]:
 
     queue_count = get_scheduled_queue_count()
 
-    # Master Quote Library status
+    # 1. Verify Live Meta Credentials
+    meta_healthy = True
+    meta_error_msg = None
+    try:
+        ig_pub = InstagramPublisher()
+        ig_ok, ig_msg = ig_pub.verify_credentials()
+        if not ig_ok:
+            meta_healthy = False
+            meta_error_msg = f"Instagram: {ig_msg}"
+        else:
+            fb_pub = FacebookPublisher()
+            fb_ok, fb_msg = fb_pub.verify_credentials()
+            if not fb_ok:
+                meta_healthy = False
+                meta_error_msg = f"Facebook: {fb_msg}"
+    except Exception as e:
+        meta_healthy = False
+        meta_error_msg = f"Meta API Check Exception: {str(e)}"
+
+    # 2. Master Quote Library status
     unused_quotes_count = 0
     total_master_quotes = 0
     try:
@@ -69,8 +116,40 @@ def get_system_telemetry() -> Dict[str, Any]:
     except Exception as e:
         log_event("WARNING", "system_monitor", f"Could not fetch master quotes telemetry: {e}")
 
-    # Audio Vault status
+    # 3. Audio Vault status
     vault_tracks = get_all_vault_tracks()
+
+    # 4. Determine Dynamic Health Status
+    if not meta_healthy:
+        status_badge = "🔴 ERROR"
+        status_label = f"TOKEN REVOKED / INVALID"
+        status_detail = f"Meta API Error: {meta_error_msg}"
+        status_note = "⚠️ Action Needed: Refresh Meta Access Token."
+    elif overdue_rows:
+        status_badge = "⚠️ DELAYED"
+        status_label = f"{len(overdue_rows)} Post(s) Overdue"
+        status_detail = f"Next due slot was missed: {overdue_rows[0]['quote_text'][:40]}..."
+        status_note = "⚠️ Check GitHub Actions runner or trigger publish_reels.yml."
+    elif failed_posts > 0:
+        status_badge = "🔴 ERROR"
+        status_label = f"{failed_posts} Failed Post(s)"
+        status_detail = recent_error_row["last_error"] if recent_error_row else "Check audit logs"
+        status_note = "⚠️ Posts exceeded maximum retry limit."
+    elif queue_count == 0:
+        status_badge = "🟠 EMPTY QUEUE"
+        status_label = "No scheduled posts queued"
+        status_detail = "The queue has run dry."
+        status_note = "⚠️ Action Needed: Run batch generation to refill queue."
+    elif queue_count < 3:
+        status_badge = "🟡 LOW QUEUE"
+        status_label = f"Queue Low ({queue_count} remaining)"
+        status_detail = "Auto-refill threshold approaching."
+        status_note = "✅ Engine will automatically refill at next run."
+    else:
+        status_badge = "🟢 HEALTHY"
+        status_label = "ACTIVE & AUTONOMOUS"
+        status_detail = "All cloud APIs, tokens, and schedule pipelines verified."
+        status_note = "✅ Everything is running in the cloud. Laptop can be OFF."
 
     # Current IST time
     now_ist = utc_to_ist(datetime.utcnow())
@@ -81,13 +160,20 @@ def get_system_telemetry() -> Dict[str, Any]:
         "total_posts": total_posts,
         "published_posts": published_posts,
         "failed_posts": failed_posts,
+        "overdue_count": len(overdue_rows),
         "next_post": dict(next_post) if next_post else None,
         "last_published": dict(last_published) if last_published else None,
         "upcoming_posts": [dict(r) for r in upcoming_rows],
         "total_master_quotes": total_master_quotes,
         "unused_master_quotes": unused_quotes_count,
         "vault_tracks_count": len(vault_tracks),
-        "status": "HEALTHY 🟢" if queue_count > 0 and failed_posts == 0 else "WARNING 🟡" if failed_posts > 0 else "ATTENTION 🟠"
+        "status_badge": status_badge,
+        "status_label": status_label,
+        "status_detail": status_detail,
+        "status_note": status_note,
+        "meta_healthy": meta_healthy,
+        "meta_error": meta_error_msg,
+        "last_error": recent_error_row["last_error"] if recent_error_row else None
     }
 
 
@@ -108,9 +194,10 @@ def generate_status_markdown(telemetry: Dict[str, Any]) -> str:
         q_snippet = (r["quote_text"][:55] + "...") if len(r["quote_text"]) > 55 else r["quote_text"]
         upcoming_md += f"| `{slot_ist}` | “{q_snippet}” |\n"
 
-    md = f"""# Words & Thoughtful Tone: Live Control Center
+    md = f"""# Words: Live Control Center
 
-> **System Health:** {telemetry['status']}  
+> **System Health:** {telemetry['status_badge']} — {telemetry['status_label']}  
+> **Details:** {telemetry['status_detail']}  
 > **Last Heartbeat:** `{telemetry['timestamp_ist']}`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
@@ -121,9 +208,11 @@ def generate_status_markdown(telemetry: Dict[str, Any]) -> str:
 
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
+| **Status Badge** | **{telemetry['status_badge']}** | {telemetry['status_label']} |
 | **Active Queue Depth** | **{telemetry['queue_count']} Scheduled Reels** | Fully rendered & uploaded to Google Drive |
 | **Next Due Post** | `{next_time_str}` | Indian peak slot |
 | **Total Published** | **{telemetry['published_posts']} Reels** | Zero duplicate content |
+| **Overdue / Missed** | `{telemetry['overdue_count']}` | Triggered automatically on recovery |
 | **Failed Runs** | `{telemetry['failed_posts']}` | Automatic retry active |
 | **Google Drive Quotes Vault** | **{telemetry['unused_master_quotes']} Unused** / {telemetry['total_master_quotes']} | ~{telemetry['unused_master_quotes'] // 2} days autonomous runway |
 | **Google Drive Audio Vault** | **{telemetry['vault_tracks_count']} Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
@@ -149,32 +238,37 @@ def generate_status_markdown(telemetry: Dict[str, Any]) -> str:
 {upcoming_md if upcoming_md else "| None currently queued | Run generate_batch.py |"}
 
 ---
-*Autonomous engine running on GitHub Actions & Google Drive API. 100% Free Forever.*
+*{telemetry['status_note']}*
 """
     return md
 
 
 def generate_simple_drive_card(telemetry: Dict[str, Any]) -> str:
-    """Generates an ultra-clean, human-readable 10-line mobile card for Google Drive."""
+    """Generates an ultra-clean, truthful, human-readable 10-line mobile card for Google Drive."""
     next_p = telemetry.get("next_post")
     next_time = utc_to_ist(next_p["scheduled_for"]) if next_p else "None scheduled"
     next_quote = f'“{next_p["quote_text"][:45]}...”' if next_p else "N/A"
 
-    return f"""✨ WORDS & THOUGHTFUL TONE — LIVE FLEET STATUS
-────────────────────────────────────────────────────────
-🟢 STATUS:          ACTIVE & HEALTHY (100% Cloud Engine)
-🕒 CURRENT TIME:    {telemetry['timestamp_ist']}
+    error_extra = ""
+    if not telemetry["meta_healthy"]:
+        error_extra = f"\n⚠️ ISSUE:           {telemetry['meta_error'][:50]}"
+    elif telemetry.get("overdue_count", 0) > 0:
+        error_extra = f"\n⚠️ NOTICE:          {telemetry['overdue_count']} post(s) delayed past scheduled time"
 
-📅 NEXT REEL DUE:   {next_time}
-💬 NEXT QUOTE:      {next_quote}
-
-🎬 IN QUEUE:        {telemetry['queue_count']} Scheduled Reels (Pre-rendered in Drive)
-📚 QUOTE VAULT:     {telemetry['unused_master_quotes']} Unused Quotes in Google Drive
-🎵 AUDIO VAULT:     {telemetry['vault_tracks_count']} Studio Tracks in Google Drive
-🚀 POSTED TO DATE:  {telemetry['published_posts']} Reels Live on Instagram & FB
+    return f"""✨ WORDS MARKETING ENGINE — LIVE FLEET STATUS
 ────────────────────────────────────────────────────────
-✅ Everything is running in the cloud.
-✅ Your laptop can be turned OFF. Posts will still go live.
+STATUS:          {telemetry['status_badge']} {telemetry['status_label']}{error_extra}
+🕒 HEARTBEAT:    {telemetry['timestamp_ist']}
+
+📅 NEXT REEL DUE:{next_time}
+💬 NEXT QUOTE:   {next_quote}
+
+🎬 IN QUEUE:     {telemetry['queue_count']} Scheduled Reels (Pre-rendered in Drive)
+📚 QUOTE VAULT:  {telemetry['unused_master_quotes']} Unused Quotes in Google Sheet
+🎵 AUDIO VAULT:  {telemetry['vault_tracks_count']} Studio Tracks in Google Drive
+🚀 POSTED TOTAL: {telemetry['published_posts']} Reels Live on Instagram & FB
+────────────────────────────────────────────────────────
+{telemetry['status_note']}
 ────────────────────────────────────────────────────────
 """
 
@@ -202,7 +296,6 @@ def sync_status_to_drive_and_repo() -> Path:
         folder_id = GOOGLE_DRIVE_FOLDER_ID
 
         if service and folder_id:
-            # Check if SYSTEM_STATUS.txt already exists in folder
             q = f"'{folder_id}' in parents and name = 'SYSTEM_STATUS.txt' and trashed = false"
             res = service.files().list(q=q, fields="files(id, name)").execute()
             files = res.get("files", [])
@@ -212,7 +305,7 @@ def sync_status_to_drive_and_repo() -> Path:
             if files:
                 file_id = files[0]["id"]
                 service.files().update(fileId=file_id, media_body=media).execute()
-                log_event("INFO", "system_monitor", "Updated clean SYSTEM_STATUS.txt in Google Drive folder.")
+                log_event("INFO", "system_monitor", "Updated truthful SYSTEM_STATUS.txt in Google Drive.")
             else:
                 body = {
                     "name": "SYSTEM_STATUS.txt",
@@ -220,7 +313,7 @@ def sync_status_to_drive_and_repo() -> Path:
                     "mimeType": "text/plain"
                 }
                 service.files().create(body=body, media_body=media).execute()
-                log_event("INFO", "system_monitor", "Created clean SYSTEM_STATUS.txt in Google Drive folder.")
+                log_event("INFO", "system_monitor", "Created truthful SYSTEM_STATUS.txt in Google Drive.")
     except Exception as e:
         log_event("WARNING", "system_monitor", f"Could not sync status file to Google Drive: {e}")
 

@@ -1,7 +1,8 @@
-# Words & Thoughtful Tone: Live Control Center
+# Words: Live Control Center
 
-> **System Health:** HEALTHY 🟢  
-> **Last Heartbeat:** `2026-11-25 12:19 AM IST`  
+> **System Health:** 🟢 HEALTHY — ACTIVE & AUTONOMOUS  
+> **Details:** All cloud APIs, tokens, and schedule pipelines verified.  
+> **Last Heartbeat:** `2026-11-25 12:25 AM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -11,9 +12,11 @@
 
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
+| **Status Badge** | **🟢 HEALTHY** | ACTIVE & AUTONOMOUS |
 | **Active Queue Depth** | **12 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
 | **Next Due Post** | `2026-11-25 12:45 PM IST` | Indian peak slot |
 | **Total Published** | **7 Reels** | Zero duplicate content |
+| **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `0` | Automatic retry active |
 | **Google Drive Quotes Vault** | **496 Unused** / 500 | ~248 days autonomous runway |
 | **Google Drive Audio Vault** | **201 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
@@ -46,4 +49,4 @@
 
 
 ---
-*Autonomous engine running on GitHub Actions & Google Drive API. 100% Free Forever.*
+*✅ Everything is running in the cloud. Laptop can be OFF.*
