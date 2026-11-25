@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.settings import BASE_DIR, GOOGLE_DRIVE_FOLDER_ID
 from database.db import get_connection, get_scheduled_queue_count, log_event
 from core.master_library import MasterQuoteLibrary
-from core.audio_engine import get_all_vault_tracks
+from core.audio_engine import get_all_vault_tracks, get_drive_vault_tracks_count
 from core.instagram_publisher import InstagramPublisher
 from core.facebook_publisher import FacebookPublisher
 
@@ -116,8 +116,8 @@ def get_system_telemetry() -> Dict[str, Any]:
     except Exception as e:
         log_event("WARNING", "system_monitor", f"Could not fetch master quotes telemetry: {e}")
 
-    # 3. Audio Vault status
-    vault_tracks = get_all_vault_tracks()
+    # 3. Audio Vault status (query real count from Google Drive)
+    vault_tracks_count = get_drive_vault_tracks_count()
 
     # 4. Determine Dynamic Health Status
     if not meta_healthy:
@@ -166,7 +166,7 @@ def get_system_telemetry() -> Dict[str, Any]:
         "upcoming_posts": [dict(r) for r in upcoming_rows],
         "total_master_quotes": total_master_quotes,
         "unused_master_quotes": unused_quotes_count,
-        "vault_tracks_count": len(vault_tracks),
+        "vault_tracks_count": vault_tracks_count,
         "status_badge": status_badge,
         "status_label": status_label,
         "status_detail": status_detail,

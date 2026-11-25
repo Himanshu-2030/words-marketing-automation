@@ -75,6 +75,29 @@ def get_all_vault_tracks() -> List[Path]:
     return [p for p in VAULT_DIR.rglob("*") if p.suffix.lower() in valid_exts and p.is_file()]
 
 
+def get_drive_vault_tracks_count() -> int:
+    """
+    Returns the real count of audio tracks stored in Google Drive Words_Audio_Vault.
+    Ensures cloud runners (GitHub Actions) accurately report cloud vault size.
+    """
+    if GOOGLE_DRIVE_AUDIO_FOLDER_ID:
+        try:
+            from core.google_drive_storage import GoogleDriveStorage
+            storage = GoogleDriveStorage()
+            service = storage.service
+            if service:
+                q = f"'{GOOGLE_DRIVE_AUDIO_FOLDER_ID}' in parents and trashed = false"
+                res = service.files().list(q=q, fields="files(id)", pageSize=1000).execute()
+                drive_count = len(res.get("files", []))
+                if drive_count > 0:
+                    return drive_count
+        except Exception as e:
+            log_event("WARNING", "audio_engine", f"Drive audio count query failed: {e}")
+
+    # Fallback to local count if Drive unreachable
+    return len(get_all_vault_tracks())
+
+
 def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
     """Picks a random audio track from the vault, optionally filtered by genre folder."""
     if genre:
