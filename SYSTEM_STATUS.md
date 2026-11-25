@@ -2,7 +2,7 @@
 
 > **System Health:** 🟢 HEALTHY — ACTIVE & AUTONOMOUS  
 > **Details:** All cloud APIs, tokens, and schedule pipelines verified.  
-> **Last Heartbeat:** `2026-11-25 01:18 PM IST`  
+> **Last Heartbeat:** `2026-11-25 01:26 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -14,7 +14,7 @@
 | :--- | :--- | :--- |
 | **Status Badge** | **🟢 HEALTHY** | ACTIVE & AUTONOMOUS |
 | **Active Queue Depth** | **11 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-11-25 10:30 PM IST` | Indian peak slot |
+| **Next Due Post** | `2026-11-25 01:40 PM IST` | Indian peak slot |
 | **Total Published** | **8 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `0` | Automatic retry active |
@@ -25,7 +25,7 @@
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-11-25 10:30 PM IST`
+- **Target Time:** `2026-11-25 01:40 PM IST`
 - **Quote:** “Not everyone will like the real you. Good. That's called filtering.”
 
 ### Last Successfully Published
@@ -39,7 +39,7 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-11-25 10:30 PM IST` | “Not everyone will like the real you. Good. That's calle...” |
+| `2026-11-25 01:40 PM IST` | “Not everyone will like the real you. Good. That's calle...” |
 | `2026-11-26 07:12 PM IST` | “Your value isn't negotiated in other people's opinions.” |
 | `2026-11-26 11:35 PM IST` | “If they can't handle your messy days, they don't earn y...” |
 | `2026-11-27 11:40 AM IST` | “You're not 'too much.' You're just not for them. That's...” |
