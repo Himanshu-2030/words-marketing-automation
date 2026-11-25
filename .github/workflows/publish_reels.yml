@@ -2,11 +2,8 @@ name: Publish Due Instagram Reels
 
 on:
   schedule:
-    # Runs every 30 minutes during Indian active hours (10:30 AM - 11:30 PM IST)
-    # Automatically triggers whenever an organic scheduled slot arrives:
-    # Midday (11am, 12pm, 2pm), Evening (6pm, 7pm), and Night (10pm, 11pm).
-    # Early mornings (8am, 9am) and late midnight hours are avoided.
-    - cron: '*/30 5-18 * * *'
+    # Runs at minute 14 and 44 past every hour (avoids top/bottom of hour congestion on GitHub)
+    - cron: '14,44 * * * *'
   workflow_dispatch: # Allows manual trigger from GitHub web / mobile UI
 
 permissions:
