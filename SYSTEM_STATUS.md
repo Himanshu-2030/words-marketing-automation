@@ -2,7 +2,7 @@
 
 > **System Health:** 🟢 HEALTHY — ACTIVE & AUTONOMOUS  
 > **Details:** All cloud APIs, tokens, and schedule pipelines verified.  
-> **Last Heartbeat:** `2026-11-27 12:16 AM IST`  
+> **Last Heartbeat:** `2026-11-27 12:33 AM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,7 +13,7 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🟢 HEALTHY** | ACTIVE & AUTONOMOUS |
-| **Active Queue Depth** | **8 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Active Queue Depth** | **58 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
 | **Next Due Post** | `2026-11-27 11:40 AM IST` | Indian peak slot |
 | **Total Published** | **11 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
