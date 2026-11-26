@@ -1,6 +1,7 @@
 import os
 import csv
 import io
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -49,6 +50,12 @@ def get_drive_service():
     return build("drive", "v3", credentials=creds, cache_discovery=False)
 
 
+def _normalize_quote_text(text: str) -> str:
+    text = (text or "").lower()
+    text = re.sub(r"[^\w\s]", "", text)
+    return " ".join(text.split())
+
+
 class MasterQuoteLibrary:
     """
     Unified Quote Database Manager.
@@ -87,18 +94,26 @@ class MasterQuoteLibrary:
             from database.db import get_connection
             with get_connection() as conn:
                 scheduled_ids = {row[0] for row in conn.execute("SELECT quote_id FROM posts WHERE quote_id IS NOT NULL").fetchall()}
+                published_or_queued_quotes = {
+                    _normalize_quote_text(row[0])
+                    for row in conn.execute("SELECT quote_text FROM posts WHERE quote_text IS NOT NULL").fetchall()
+                    if row[0]
+                }
         except Exception:
             scheduled_ids = set()
+            published_or_queued_quotes = set()
 
         quotes = self.fetch_all_quotes()
         for q in quotes:
             qid = q.get("ID")
             approved = q.get("Approved_For_Reels", "").upper() == "TRUE"
             used = q.get("Used_On_IG", "").upper() == "TRUE"
-            if approved and not used and qid not in scheduled_ids:
+            quote_text = q.get("Quote", "")
+            is_known_quote = _normalize_quote_text(quote_text) in published_or_queued_quotes
+            if approved and not used and qid not in scheduled_ids and not is_known_quote:
                 return {
                     "id": qid,
-                    "quote": q.get("Quote"),
+                    "quote": quote_text,
                     "author": q.get("Author", "Words"),
                     "category": q.get("Category", "Mental toughness"),
                     "tone": q.get("Tone", "Direct"),

@@ -1,6 +1,7 @@
 import time
+import re
 import requests
-from typing import Dict, Any, Tuple, Optional
+from typing import Dict, Any, Tuple, Optional, List
 from config.settings import (
     INSTAGRAM_ACCOUNT_ID,
     INSTAGRAM_ACCESS_TOKEN,
@@ -201,3 +202,47 @@ class InstagramPublisher:
         story_id = self.publish_container(container_id)
         log_event("INFO", "instagram_publisher", f"Successfully published Story! ID: {story_id}")
         return story_id
+
+    @staticmethod
+    def _normalize_text(text: str) -> str:
+        text = (text or "").lower()
+        text = re.sub(r"[^\w\s]", "", text)
+        text = re.sub(r"\s+", " ", text).strip()
+        return text
+
+    def list_recent_media(self, limit: int = 30) -> List[Dict[str, Any]]:
+        """Returns recent Instagram media objects for duplication safety checks."""
+        if not self.is_configured():
+            return []
+
+        url = f"{self.base_url}/{self.account_id}/media"
+        params = {
+            "fields": "id,caption,timestamp,media_type,permalink",
+            "limit": max(1, min(limit, 50)),
+            "access_token": self.access_token
+        }
+
+        resp = requests.get(url, params=params, timeout=20)
+        data = resp.json()
+        if resp.status_code != 200:
+            error = data.get("error", {})
+            err_msg = f"Failed to fetch recent media: {error.get('message', resp.text)}"
+            log_event("ERROR", "instagram_publisher", err_msg)
+            raise RuntimeError(err_msg)
+
+        return data.get("data", [])
+
+    def has_recent_quote(self, quote_text: str, limit: int = 30) -> bool:
+        """
+        Checks whether quote text already appears in recent Instagram captions.
+        Used as a final safety guard before publishing.
+        """
+        normalized_quote = self._normalize_text(quote_text)
+        if not normalized_quote or not self.is_configured():
+            return False
+
+        for media in self.list_recent_media(limit=limit):
+            caption = self._normalize_text(media.get("caption", ""))
+            if normalized_quote and normalized_quote in caption:
+                return True
+        return False

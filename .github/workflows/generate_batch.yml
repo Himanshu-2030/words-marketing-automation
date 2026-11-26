@@ -17,6 +17,10 @@ on:
         default: '12'
         type: string
 
+concurrency:
+  group: marketing-db-state
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

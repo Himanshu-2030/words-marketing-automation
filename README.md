@@ -47,6 +47,8 @@ Designed to continuously generate, render, and publish high-impact motivational 
 
 1. **Continuous Cloud Autonomy (Zero MacBook Dependence)**:
    - Powered by **GitHub Actions** cron triggers.
+   - Workflow concurrency is serialized with a shared group to prevent overlapping runs and duplicate publishing.
+   - Publish-time duplicate guards check both DB history and recent Instagram captions before posting.
    - Database state is maintained directly within the Git repository (`data/marketing.db`), eliminating the need for paid cloud databases.
    - When the scheduled queue runs low (<5 Reels), the engine automatically triggers self-refill.
 
@@ -65,7 +67,7 @@ Designed to continuously generate, render, and publish high-impact motivational 
 ```
 .
 ├── .github/workflows/
-│   ├── publish_reels.yml       # Scheduled cron (twice daily) to publish due Reels
+│   ├── publish_reels.yml       # Scheduled cron + manual dispatch to publish due Reels
 │   ├── generate_batch.yml      # Batch generator to prepare weeks of content
 │   └── sync_analytics.yml      # Syncs reel views, reach, and engagement
 ├── assets/

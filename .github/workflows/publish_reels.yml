@@ -6,6 +6,10 @@ on:
     - cron: '14,44 * * * *'
   workflow_dispatch: # Allows manual trigger from GitHub web / mobile UI
 
+concurrency:
+  group: marketing-db-state
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

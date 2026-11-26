@@ -7,8 +7,9 @@ from database.db import (
     get_connection,
     create_post,
     update_post,
-    get_due_posts,
+    claim_due_posts,
     get_scheduled_queue_count,
+    is_quote_text_already_published,
     mark_quote_used,
     log_event
 )
@@ -157,7 +158,7 @@ class MarketingScheduler:
         Pulls posts that are scheduled and due for publication, and publishes them
         simultaneously to both Instagram and Facebook.
         """
-        due_posts = get_due_posts(limit=2)
+        due_posts = claim_due_posts(limit=2)
         published_ids = []
 
         for post in due_posts:
@@ -168,11 +169,20 @@ class MarketingScheduler:
             hook = post["hook"]
             retry_count = post["retry_count"] or 0
 
-            update_post(post_id, status="publishing")
-
             ig_media_id = None
             fb_video_id = None
             errors = []
+
+            # Final duplicate guard for stale state/manual dispatch collisions
+            try:
+                if is_quote_text_already_published(quote) or self.publisher.has_recent_quote(quote, limit=40):
+                    reason = "Duplicate guard blocked publish: quote already exists on Instagram/published history."
+                    update_post(post_id, status="failed", retry_count=3, last_error=reason)
+                    log_event("ERROR", "scheduler", f"{reason} post_id={post_id}")
+                    self.notifier.notify_failure(post_id, reason)
+                    continue
+            except Exception as e:
+                log_event("WARNING", "scheduler", f"Duplicate guard check failed for {post_id}: {e}. Continuing publish attempt.")
 
             # 1. Publish to Instagram
             try:

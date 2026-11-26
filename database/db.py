@@ -1,4 +1,5 @@
 import sqlite3
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -141,6 +142,37 @@ def get_due_posts(limit: int = 1) -> List[Dict[str, Any]]:
         return [dict(r) for r in rows]
 
 
+def claim_due_posts(limit: int = 1) -> List[Dict[str, Any]]:
+    """
+    Atomically claims due scheduled posts for publishing by switching them to `publishing`.
+    This prevents duplicate claims when multiple workers run on the same database file.
+    """
+    with get_connection() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        rows = conn.execute(
+            """
+            SELECT * FROM posts
+            WHERE status = 'scheduled'
+              AND (scheduled_for IS NULL OR scheduled_for <= datetime('now'))
+            ORDER BY scheduled_for ASC
+            LIMIT ?
+            """,
+            (limit,)
+        ).fetchall()
+
+        if not rows:
+            return []
+
+        post_ids = [row["id"] for row in rows]
+        placeholders = ",".join("?" for _ in post_ids)
+        conn.execute(
+            f"UPDATE posts SET status = 'publishing' WHERE status = 'scheduled' AND id IN ({placeholders})",
+            post_ids
+        )
+
+        return [dict(r) for r in rows]
+
+
 def get_scheduled_queue_count() -> int:
     """Returns how many posts are waiting in the scheduled queue."""
     with get_connection() as conn:
@@ -158,6 +190,30 @@ def get_posts_by_status(status: str, limit: int = 50) -> List[Dict[str, Any]]:
             (status, limit)
         ).fetchall()
         return [dict(r) for r in rows]
+
+
+def _normalize_quote_text(text: str) -> str:
+    text = (text or "").lower()
+    text = re.sub(r"[^\w\s]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def is_quote_text_already_published(quote_text: str) -> bool:
+    """Checks whether an equivalent quote text already exists among published posts."""
+    normalized_target = _normalize_quote_text(quote_text)
+    if not normalized_target:
+        return False
+
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT quote_text FROM posts WHERE status = 'published'"
+        ).fetchall()
+
+    for row in rows:
+        if _normalize_quote_text(row["quote_text"]) == normalized_target:
+            return True
+    return False
 
 
 def record_analytics(
