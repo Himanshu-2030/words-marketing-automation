@@ -244,7 +244,7 @@ class MarketingScheduler:
 
         return published_ids
 
-    def auto_refill_if_low(self, min_threshold: int = 5, refill_count: int = 14) -> Optional[List[str]]:
+    def auto_refill_if_low(self, min_threshold: int = 40, refill_count: int = 50) -> Optional[List[str]]:
         """
         Ensures the queue never runs out. If fewer than min_threshold posts remain,
         generates and schedules refill_count new posts automatically.

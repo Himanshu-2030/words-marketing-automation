@@ -140,11 +140,11 @@ def get_system_telemetry() -> Dict[str, Any]:
         status_label = "No scheduled posts queued"
         status_detail = "The queue has run dry."
         status_note = "⚠️ Action Needed: Run batch generation to refill queue."
-    elif queue_count < 3:
+    elif queue_count < 40:
         status_badge = "🟡 LOW QUEUE"
         status_label = f"Queue Low ({queue_count} remaining)"
-        status_detail = "Auto-refill threshold approaching."
-        status_note = "✅ Engine will automatically refill at next run."
+        status_detail = "Below high-buffer threshold."
+        status_note = "✅ Engine auto-refills to maintain a 40+ queue."
     else:
         status_badge = "🟢 HEALTHY"
         status_label = "ACTIVE & AUTONOMOUS"

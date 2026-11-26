@@ -9,7 +9,7 @@ on:
       count:
         description: 'Number of Reels to generate and schedule'
         required: true
-        default: '14'
+        default: '50'
         type: string
       interval:
         description: 'Hours between consecutive scheduled Reels'
@@ -73,7 +73,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          COUNT="${{ inputs.count || '14' }}"
+          COUNT="${{ inputs.count || '50' }}"
           INTERVAL="${{ inputs.interval || '12' }}"
           python scripts/generate_batch.py --count "$COUNT" --interval "$INTERVAL"
 

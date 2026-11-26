@@ -50,7 +50,7 @@ Designed to continuously generate, render, and publish high-impact motivational 
    - Workflow concurrency is serialized with a shared group to prevent overlapping runs and duplicate publishing.
    - Publish-time duplicate guards check both DB history and recent Instagram captions before posting.
    - Database state is maintained directly within the Git repository (`data/marketing.db`), eliminating the need for paid cloud databases.
-   - When the scheduled queue runs low (<5 Reels), the engine automatically triggers self-refill.
+   - When the scheduled queue runs low (<40 Reels), the engine automatically triggers self-refill (adds 50).
 
 2. **Zero-Cost Creative Pipeline**:
    - **Content**: Google Gemini 1.5 Flash (Free Tier) / Groq LLaMA 3.1.
@@ -203,8 +203,8 @@ python scripts/verify_setup.py
 # 3. Run full dry-run test (renders video, verifies pipeline)
 python scripts/test_pipeline.py
 
-# 4. Generate 14 advance Reels (1 week of content)
-python scripts/generate_batch.py --count 14 --interval 12
+# 4. Generate 50 advance Reels (high-buffer mode)
+python scripts/generate_batch.py --count 50 --interval 12
 
 # 5. Check and publish any due Reels
 python scripts/publish_due.py

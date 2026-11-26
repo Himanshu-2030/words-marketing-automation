@@ -3,7 +3,7 @@
 CLI Command: Generate Bulk Reels & Advance Schedule
 Generates N motivational reels, renders videos, uploads them, and sets up the publishing calendar.
 Usage:
-  python scripts/generate_batch.py --count 14 --interval 12
+  python scripts/generate_batch.py --count 50 --interval 12
 """
 
 import sys
@@ -19,7 +19,7 @@ from core.scheduler import MarketingScheduler
 
 def main():
     parser = argparse.ArgumentParser(description="Generate and advance-schedule bulk Reels.")
-    parser.add_argument("--count", type=int, default=14, help="Number of reels to generate (default: 14)")
+    parser.add_argument("--count", type=int, default=50, help="Number of reels to generate (default: 50)")
     parser.add_argument("--interval", type=int, default=12, help="Hours between consecutive posts (default: 12)")
     args = parser.parse_args()
 

@@ -3,7 +3,7 @@
 CLI Worker: Publish Due Reels & Maintain Queue
 1. Checks for posts scheduled for publication (scheduled_for <= now)
 2. Publishes them to Instagram
-3. Checks if the queue is low (below 5 posts) and automatically generates a fresh batch
+3. Checks if the queue is low (below 40 posts) and automatically generates a fresh batch
 Usage:
   python scripts/publish_due.py
 """
@@ -34,9 +34,9 @@ def main():
     remaining = get_scheduled_queue_count()
     print(f"Remaining queue depth: {remaining} Reel(s)")
 
-    if remaining < 5:
-        print("Queue is below threshold (5). Automatically generating refill batch...")
-        new_ids = scheduler.auto_refill_if_low(min_threshold=5, refill_count=10)
+    if remaining < 40:
+        print("Queue is below threshold (40). Automatically generating refill batch...")
+        new_ids = scheduler.auto_refill_if_low(min_threshold=40, refill_count=50)
         if new_ids:
             print(f"Refilled queue with {len(new_ids)} new scheduled Reels.")
 
