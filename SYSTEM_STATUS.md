@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 1 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-11-30 11:35 PM IST`  
+> **Last Heartbeat:** `2026-11-30 11:48 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,9 +13,9 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 1 Failed Post(s) |
-| **Active Queue Depth** | **100 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-11-30 11:42 PM IST` | Indian peak slot |
-| **Total Published** | **18 Reels** | Zero duplicate content |
+| **Active Queue Depth** | **99 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-01 06:41 PM IST` | Indian peak slot |
+| **Total Published** | **19 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `1` | Automatic retry active |
 | **Google Drive Quotes Vault** | **0 Unused** / 0 | ~0 days autonomous runway |
@@ -25,13 +25,13 @@
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-11-30 11:42 PM IST`
-- **Quote:** “The right time is a myth. The only time is now. Use it.”
+- **Target Time:** `2026-12-01 06:41 PM IST`
+- **Quote:** “You're not late. You're not early. You're here. Begin.”
 
 ### Last Successfully Published
-- **Published At:** `2026-11-30 11:35 PM IST`
-- **Quote:** “Someday isn't a day of the week. Today is the only one you've got.”
-- **Instagram Media ID:** `18093812483246933`
+- **Published At:** `2026-11-30 11:48 PM IST`
+- **Quote:** “The right time is a myth. The only time is now. Use it.”
+- **Instagram Media ID:** `18342940585274070`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-11-30 11:42 PM IST` | “The right time is a myth. The only time is now. Use it.” |
 | `2026-12-01 06:41 PM IST` | “You're not late. You're not early. You're here. Begin.” |
 | `2026-12-01 11:06 PM IST` | “A book is a conversation with someone who thought longe...” |
 | `2026-12-02 12:18 PM IST` | “You don't read to escape life. You read to understand i...” |
 | `2026-12-02 10:26 PM IST` | “The best teachers aren't the ones with answers. They're...” |
 | `2026-12-03 07:42 PM IST` | “Every book you read rewires you a little. Choose wisely...” |
 | `2026-12-03 11:33 PM IST` | “The best investment? The one in your own understanding.” |
+| `2026-12-04 02:09 PM IST` | “Your thoughts aren't facts. They're just thoughts. You ...” |
 
 
 ---
