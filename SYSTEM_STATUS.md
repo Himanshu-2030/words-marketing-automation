@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 1 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-11-30 05:16 PM IST`  
+> **Last Heartbeat:** `2026-11-30 05:32 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
