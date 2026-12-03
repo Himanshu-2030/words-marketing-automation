@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 2 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-03 07:31 PM IST`  
+> **Last Heartbeat:** `2026-12-03 07:47 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,25 +13,25 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 2 Failed Post(s) |
-| **Active Queue Depth** | **95 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-03 07:42 PM IST` | Indian peak slot |
-| **Total Published** | **22 Reels** | Zero duplicate content |
+| **Active Queue Depth** | **94 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-03 11:33 PM IST` | Indian peak slot |
+| **Total Published** | **23 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `2` | Automatic retry active |
-| **Google Drive Quotes Vault** | **480 Unused** / 500 | ~240 days autonomous runway |
+| **Google Drive Quotes Vault** | **479 Unused** / 500 | ~239 days autonomous runway |
 | **Google Drive Audio Vault** | **100 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-03 07:42 PM IST`
-- **Quote:** “Every book you read rewires you a little. Choose wisely.”
+- **Target Time:** `2026-12-03 11:33 PM IST`
+- **Quote:** “The best investment? The one in your own understanding.”
 
 ### Last Successfully Published
-- **Published At:** `2026-12-02 10:34 PM IST`
-- **Quote:** “The best teachers aren't the ones with answers. They're the ones with better questions.”
-- **Instagram Media ID:** `18000262188058465`
+- **Published At:** `2026-12-03 07:47 PM IST`
+- **Quote:** “Every book you read rewires you a little. Choose wisely.”
+- **Instagram Media ID:** `18158044585534511`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-03 07:42 PM IST` | “Every book you read rewires you a little. Choose wisely...” |
 | `2026-12-03 11:33 PM IST` | “The best investment? The one in your own understanding.” |
 | `2026-12-04 02:09 PM IST` | “Your thoughts aren't facts. They're just thoughts. You ...” |
 | `2026-12-04 11:16 PM IST` | “The story you tell yourself becomes the life you live. ...” |
 | `2026-12-05 11:21 AM IST` | “Anxiety is your body preparing for a future that hasn't...” |
 | `2026-12-05 10:26 PM IST` | “You're not your thoughts. You're the one watching them.” |
 | `2026-12-06 12:24 PM IST` | “Reframe the problem. The solution was there all along.” |
+| `2026-12-06 11:13 PM IST` | “Love isn't finding someone perfect. It's seeing imperfe...” |
 
 
 ---
