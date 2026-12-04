@@ -15,7 +15,8 @@ from config.settings import BASE_DIR, TEMP_DIR
 from core.taste_dna_engine import TasteDNAEngine
 from database.db import log_event
 
-HF_ROUTER_URL = "https://router.huggingface.co/hf-inference/models/facebook/musicgen-small"
+HF_PRIMARY_URL = "https://router.huggingface.co/hf-inference/models/facebook/musicgen-small"
+HF_FALLBACK_URL = "https://api-inference.huggingface.co/models/facebook/musicgen-small"
 
 
 class CloudMusicGenerator:
@@ -101,8 +102,19 @@ class CloudMusicGenerator:
         }
 
         try:
-            resp = requests.post(HF_ROUTER_URL, headers=headers, json=payload, timeout=60)
-            if resp.status_code == 200:
+            endpoints = [HF_PRIMARY_URL, HF_FALLBACK_URL]
+            resp = None
+            for endpoint in endpoints:
+                resp = requests.post(endpoint, headers=headers, json=payload, timeout=60)
+                if resp.status_code == 200:
+                    break
+                # Retry on alternate endpoint if model/provider mismatch
+                if resp.status_code == 400 and "Model not supported" in (resp.text or ""):
+                    continue
+                # For other status codes, stop and handle below
+                break
+
+            if resp is not None and resp.status_code == 200:
                 raw_temp = TEMP_DIR / "musicgen_raw.wav"
                 raw_temp.parent.mkdir(parents=True, exist_ok=True)
                 with open(raw_temp, "wb") as f:
@@ -120,14 +132,17 @@ class CloudMusicGenerator:
                 log_event("INFO", "cloud_music", f"Successfully mastered and saved {final_path.name}")
                 return final_path, blueprint
 
-            elif resp.status_code == 401:
+            elif resp is not None and resp.status_code == 401:
                 log_event("WARNING", "cloud_music", "Hugging Face authentication required for serverless endpoint.")
                 print("\n💡 Notice: Hugging Face requires a free User Token for the cloud endpoint.")
                 print("   Get your free token at https://huggingface.co/settings/tokens (takes 10 seconds)")
                 print("   Add to .env: HUGGINGFACE_TOKEN=your_token")
                 return None
             else:
-                log_event("ERROR", "cloud_music", f"MusicGen API returned {resp.status_code}: {resp.text[:200]}")
+                if resp is None:
+                    log_event("ERROR", "cloud_music", "MusicGen API failed: no response from endpoints.")
+                else:
+                    log_event("ERROR", "cloud_music", f"MusicGen API returned {resp.status_code}: {resp.text[:200]}")
                 return None
 
         except Exception as e:

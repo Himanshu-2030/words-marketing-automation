@@ -56,6 +56,7 @@ Designed to continuously generate, render, and publish high-impact motivational 
    - **Content**: Google Gemini 1.5 Flash (Free Tier) / Groq LLaMA 3.1.
    - **Offline Resilience**: Built-in 1,000-quote fallback library from the Words app to guarantee uninterrupted posting even if APIs are unreachable.
    - **Video Rendering**: Programmatic FFmpeg rendering generating sleek 1080×1920 (9:16) typography Reels with subtle radial depth, dynamic font auto-scaling, and smooth fade transitions in **<0.5 seconds per Reel**.
+   - **Audio (Copyright-Safe)**: Uses only owned vault tracks (Google Drive/Local), rotates recently-used tracks to reduce repetition, and tone-weights selection toward melodic/cinematic/warm tracks while avoiding overly aggressive moods. Also applies varied mastering styles (`normal`, `subtle_reverb`, `slowed_reverb`) for fresher output. Optional curation lock: if `data/audio_approved_tracks.txt` exists, only listed track filenames are used.
    - **Storage**: Cloudflare R2 (10GB free tier, zero bandwidth fees).
    - **Publishing**: Official Meta Instagram Graph API (Reels container creation, status polling, and publishing).
    - **Notifications**: Instant phone push notifications via free Telegram Bot API.

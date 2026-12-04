@@ -22,7 +22,7 @@ from config.settings import (
     TEMP_DIR,
     APP_NAME
 )
-from core.audio_engine import pick_random_vault_track, master_audio_clip
+from core.audio_engine import pick_random_vault_track, master_audio_clip, register_used_track, choose_audio_style
 from database.db import log_event
 
 
@@ -287,7 +287,7 @@ def render_reel_video(
     category: str = "",
     layout_override: Optional[str] = None,
     audio_track: Optional[Path] = None,
-    audio_style: str = "normal"
+    audio_style: Optional[str] = None
 ) -> Tuple[Path, Path]:
     """
     Renders the final vertical 9:16 Instagram Reel MP4 video and high-res cover image.
@@ -311,6 +311,7 @@ def render_reel_video(
     duration = VIDEO_DURATION_SECONDS
     fps = VIDEO_FPS
     chosen_audio = audio_track or pick_random_vault_track()
+    resolved_style = audio_style or choose_audio_style()
 
     temp_audio_clip = None
     if chosen_audio and chosen_audio.exists():
@@ -320,8 +321,10 @@ def render_reel_video(
                 input_audio=chosen_audio,
                 output_audio=temp_audio_clip,
                 duration_seconds=duration,
-                style=audio_style
+                style=resolved_style
             )
+            register_used_track(chosen_audio)
+            log_event("INFO", "video_renderer", f"Audio selected: {chosen_audio.name} ({resolved_style})")
         except Exception as e:
             log_event("WARNING", "video_renderer", f"Audio mastering failed, falling back: {e}")
             temp_audio_clip = None
