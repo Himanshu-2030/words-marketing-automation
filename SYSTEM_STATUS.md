@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 4 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-09 06:16 PM IST`  
+> **Last Heartbeat:** `2026-12-09 06:33 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,9 +13,9 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 4 Failed Post(s) |
-| **Active Queue Depth** | **133 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-09 06:18 PM IST` | Indian peak slot |
-| **Total Published** | **32 Reels** | Zero duplicate content |
+| **Active Queue Depth** | **132 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-09 10:24 PM IST` | Indian peak slot |
+| **Total Published** | **33 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `4` | Automatic retry active |
 | **Google Drive Quotes Vault** | **0 Unused** / 0 | ~0 days autonomous runway |
@@ -25,13 +25,13 @@
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-09 06:18 PM IST`
-- **Quote:** “You're not behind. You're becoming. There's a difference.”
+- **Target Time:** `2026-12-09 10:24 PM IST`
+- **Quote:** “The version of you that's struggling? That's the one doing the work.”
 
 ### Last Successfully Published
-- **Published At:** `2026-12-08 10:33 PM IST`
-- **Quote:** “You'll know it's real when you don't have to perform.”
-- **Instagram Media ID:** `17922813459471500`
+- **Published At:** `2026-12-09 06:33 PM IST`
+- **Quote:** “You're not behind. You're becoming. There's a difference.”
+- **Instagram Media ID:** `18084803102743952`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-09 06:18 PM IST` | “You're not behind. You're becoming. There's a differenc...” |
 | `2026-12-09 10:24 PM IST` | “The version of you that's struggling? That's the one do...” |
 | `2026-12-10 11:09 AM IST` | “Growth feels like confusion, discomfort, doubt. That's ...” |
 | `2026-12-10 11:10 PM IST` | “Uncomfortable means you're doing it right. Lean in.” |
 | `2026-12-11 02:34 PM IST` | “The person you're becoming is worth the discomfort.” |
 | `2026-12-11 11:06 PM IST` | “The hard days aren't the exception. They're where you'r...” |
 | `2026-12-12 02:39 PM IST` | “You've survived 100% of your worst days. This one's no ...” |
+| `2026-12-12 10:38 PM IST` | “Scars aren't failures. They're proof you kept going.” |
 
 
 ---
