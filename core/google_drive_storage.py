@@ -56,7 +56,7 @@ class GoogleDriveStorage:
         if client_id and client_secret and refresh_token:
             try:
                 from google.oauth2.credentials import Credentials
-                creds = Credentials(
+                temp_creds = Credentials(
                     None,
                     refresh_token=refresh_token,
                     token_uri="https://oauth2.googleapis.com/token",
@@ -64,12 +64,15 @@ class GoogleDriveStorage:
                     client_secret=client_secret,
                     scopes=self.SCOPES
                 )
+                temp_creds.refresh(Request())
+                creds = temp_creds
                 log_event("INFO", "google_drive", "Using OAuth2 User Credentials for Google Drive.")
             except Exception as e:
-                log_event("ERROR", "google_drive", f"Failed to initialize OAuth2 credentials: {e}")
+                log_event("WARNING", "google_drive", f"OAuth2 refresh failed ({e}); falling back to Service Account.")
+                creds = None
 
         # 2. Check raw JSON string in environment variable (Service Account)
-        elif GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON:
+        if creds is None and GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON:
             try:
                 info = json.loads(GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON)
                 creds = service_account.Credentials.from_service_account_info(info, scopes=self.SCOPES)
@@ -77,7 +80,7 @@ class GoogleDriveStorage:
                 log_event("ERROR", "google_drive", f"Failed to parse GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: {e}")
 
         # 3. Check local file path (Service Account)
-        elif GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE:
+        if creds is None and GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE:
             file_path = Path(GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE)
             if not file_path.is_absolute():
                 file_path = BASE_DIR / file_path

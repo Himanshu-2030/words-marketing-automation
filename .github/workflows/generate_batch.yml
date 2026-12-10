@@ -81,7 +81,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marketing.db
+          git add data/marketing.db data/audio_recent_tracks.txt
           if ! git diff --staged --quiet; then
             git commit -m "chore(marketing): advance schedule batch [skip ci]"
             # Pull remote changes with automatic merge strategy

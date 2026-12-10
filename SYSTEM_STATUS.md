@@ -1,8 +1,8 @@
 # Words: Live Control Center
 
-> **System Health:** 🔴 ERROR — 3 Failed Post(s)  
+> **System Health:** 🔴 ERROR — 12 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-04 10:32 PM IST`  
+> **Last Heartbeat:** `2026-12-10 03:47 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -12,26 +12,26 @@
 
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
-| **Status Badge** | **🔴 ERROR** | 3 Failed Post(s) |
-| **Active Queue Depth** | **92 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-04 11:16 PM IST` | Indian peak slot |
-| **Total Published** | **24 Reels** | Zero duplicate content |
+| **Status Badge** | **🔴 ERROR** | 12 Failed Post(s) |
+| **Active Queue Depth** | **80 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-10 11:10 PM IST` | Indian peak slot |
+| **Total Published** | **27 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
-| **Failed Runs** | `3` | Automatic retry active |
-| **Google Drive Quotes Vault** | **477 Unused** / 500 | ~238 days autonomous runway |
+| **Failed Runs** | `12` | Automatic retry active |
+| **Google Drive Quotes Vault** | **0 Unused** / 0 | ~0 days autonomous runway |
 | **Google Drive Audio Vault** | **100 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-04 11:16 PM IST`
-- **Quote:** “The story you tell yourself becomes the life you live. Edit the draft.”
+- **Target Time:** `2026-12-10 11:10 PM IST`
+- **Quote:** “Uncomfortable means you're doing it right. Lean in.”
 
 ### Last Successfully Published
-- **Published At:** `2026-12-04 02:19 PM IST`
-- **Quote:** “Your thoughts aren't facts. They're just thoughts. You don't have to believe all of them.”
-- **Instagram Media ID:** `18133703818798666`
+- **Published At:** `2026-12-10 11:17 AM IST`
+- **Quote:** “Growth feels like confusion, discomfort, doubt. That's the feeling of expanding.”
+- **Instagram Media ID:** `18000931701109557`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-04 11:16 PM IST` | “The story you tell yourself becomes the life you live. ...” |
-| `2026-12-05 11:21 AM IST` | “Anxiety is your body preparing for a future that hasn't...” |
-| `2026-12-05 10:26 PM IST` | “You're not your thoughts. You're the one watching them.” |
-| `2026-12-06 12:24 PM IST` | “Reframe the problem. The solution was there all along.” |
-| `2026-12-06 11:13 PM IST` | “Love isn't finding someone perfect. It's seeing imperfe...” |
-| `2026-12-07 02:12 PM IST` | “The right person doesn't make you shrink. They make roo...” |
-| `2026-12-07 10:29 PM IST` | “Real connection happens in the awkward, unfiltered mome...” |
+| `2026-12-10 11:10 PM IST` | “Uncomfortable means you're doing it right. Lean in.” |
+| `2026-12-11 02:34 PM IST` | “The person you're becoming is worth the discomfort.” |
+| `2026-12-11 11:06 PM IST` | “The hard days aren't the exception. They're where you'r...” |
+| `2026-12-12 02:39 PM IST` | “You've survived 100% of your worst days. This one's no ...” |
+| `2026-12-12 10:38 PM IST` | “Scars aren't failures. They're proof you kept going.” |
+| `2026-12-13 07:41 PM IST` | “The comeback is always better than the setback. Trust t...” |
+| `2026-12-13 10:18 PM IST` | “You've handled everything so far. You'll handle this to...” |
 
 
 ---

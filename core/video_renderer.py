@@ -329,10 +329,9 @@ def render_reel_video(
             log_event("WARNING", "video_renderer", f"Audio mastering failed, falling back: {e}")
             temp_audio_clip = None
 
-    # Step 3: Build FFmpeg video command
+    # Step 3: Build FFmpeg video command (100% constant brightness for seamless infinite looping — NO fade-out dim)
     video_filter = (
         f"fps={fps},scale={VIDEO_WIDTH}:{VIDEO_HEIGHT},"
-        f"fade=t=out:st={duration - 0.7}:d=0.7,"
         f"format=yuv420p"
     )
 
@@ -355,7 +354,7 @@ def render_reel_video(
             "-t", str(duration),
             "-i", str(AUDIO_PATH),
             "-filter_complex",
-            f"[0:v]{video_filter}[v];[1:a]afade=t=in:st=0:d=0.3,afade=t=out:st={duration - 0.7}:d=0.7,volume=0.85[a]",
+            f"[0:v]{video_filter}[v];[1:a]afade=t=in:st=0:d=0.7:curve=qsin,afade=t=out:st={duration - 0.7}:d=0.7:curve=qsin,volume=0.85[a]",
             "-map", "[v]",
             "-map", "[a]",
             "-c:a", "aac",

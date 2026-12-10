@@ -21,13 +21,16 @@ VAULT_DIR = BASE_DIR / "assets/audio/vault"
 RECENT_TRACKS_FILE = BASE_DIR / "data/audio_recent_tracks.txt"
 APPROVED_TRACKS_FILE = BASE_DIR / "data/audio_approved_tracks.txt"
 MIN_LOCAL_TRACKS_BEFORE_SYNC = 12
-RECENT_TRACK_WINDOW = 20
+RECENT_TRACK_WINDOW = 200
+RECENT_FAMILY_WINDOW = 30
 PREFERRED_TONE_KEYWORDS = {
     "piano", "cinematic", "ambient", "golden", "hope", "warm", "dream", "melody",
-    "neoclassical", "orchestra", "nocturne", "satie", "chopin", "birds", "soft"
+    "neoclassical", "orchestra", "nocturne", "satie", "chopin", "birds", "soft",
+    "calm", "peace", "chill", "lofi", "guitar", "strings", "meadow", "night"
 }
 AVOID_HEAVY_MOOD_KEYWORDS = {
-    "aggressive", "hard", "drill", "phonk", "rage", "distorted", "horror", "metal"
+    "aggressive", "hard", "drill", "phonk", "rage", "distorted", "horror", "metal",
+    "creepy", "scary", "trailer"
 }
 AVOID_LOW_ENERGY_KEYWORDS = {
     "ambient", "rain", "sleep", "drone", "lofi", "slowcore", "empty", "thin", "pad_only"
@@ -38,10 +41,29 @@ FORWARD_MOTION_KEYWORDS = {
 SLOW_INTROSPECTIVE_KEYWORDS = {"gnoss", "gymno", "slowcore", "sleep", "rain"}
 
 
-def sync_audio_vault_from_drive() -> List[Path]:
+def _list_drive_audio_files(service, folder_id: str) -> List[dict]:
+    """Lists all audio files in Google Drive folder with full pagination."""
+    q = f"'{folder_id}' in parents and trashed = false"
+    all_files = []
+    page_token = None
+    while True:
+        res = service.files().list(
+            q=q,
+            fields="nextPageToken, files(id, name, mimeType)",
+            pageSize=1000,
+            pageToken=page_token
+        ).execute()
+        all_files.extend(res.get("files", []))
+        page_token = res.get("nextPageToken")
+        if not page_token:
+            break
+    return all_files
+
+
+def sync_audio_vault_from_drive(max_download: int = 25) -> List[Path]:
     """
     Synchronizes audio tracks from Google Drive (Words_Audio_Vault) into local assets/audio/vault.
-    Allows 24/7 cloud runners (GitHub Actions) and local scripts to pull tracks directly from Drive.
+    Shuffles Drive files and avoids recently used tracks so cloud runners always get fresh music fast.
     """
     VAULT_DIR.mkdir(parents=True, exist_ok=True)
     folder_id = GOOGLE_DRIVE_AUDIO_FOLDER_ID
@@ -58,18 +80,23 @@ def sync_audio_vault_from_drive() -> List[Path]:
         if not service:
             return get_all_vault_tracks()
 
-        # Query all audio files in the Drive folder
-        q = f"'{folder_id}' in parents and trashed = false"
-        res = service.files().list(q=q, fields="files(id, name, mimeType)").execute()
-        drive_files = res.get("files", [])
+        drive_files = _list_drive_audio_files(service, folder_id)
+        recent_names = set(_read_recent_track_names())
+
+        # Prioritize fresh, non-repeated tracks when downloading on cloud runners
+        fresh_files = [df for df in drive_files if df["name"] not in recent_names]
+        candidate_files = fresh_files if fresh_files else drive_files
+        random.shuffle(candidate_files)
 
         synced = []
-        for df in drive_files:
+        downloaded_count = 0
+        for df in candidate_files:
             name = df["name"]
             fid = df["id"]
-            # Save into assets/audio/vault/
             local_path = VAULT_DIR / name
             if not local_path.exists():
+                if downloaded_count >= max_download:
+                    continue
                 request = service.files().get_media(fileId=fid)
                 fh = io.BytesIO()
                 downloader = MediaIoBaseDownload(fh, request)
@@ -77,6 +104,7 @@ def sync_audio_vault_from_drive() -> List[Path]:
                 while not done:
                     status, done = downloader.next_chunk()
                 local_path.write_bytes(fh.getvalue())
+                downloaded_count += 1
                 log_event("INFO", "audio_engine", f"Downloaded track from Google Drive: {name}")
             synced.append(local_path)
 
@@ -176,7 +204,7 @@ def _probe_segment_loudness(input_audio: Path, offset: float, duration: float) -
     """
     try:
         cmd = [
-            "ffmpeg", "-v", "error",
+            "ffmpeg", "-v", "info",
             "-ss", f"{offset:.2f}",
             "-t", f"{duration:.2f}",
             "-i", str(input_audio),
@@ -202,9 +230,7 @@ def get_drive_vault_tracks_count() -> int:
             storage = GoogleDriveStorage()
             service = storage.service
             if service:
-                q = f"'{GOOGLE_DRIVE_AUDIO_FOLDER_ID}' in parents and trashed = false"
-                res = service.files().list(q=q, fields="files(id)", pageSize=1000).execute()
-                drive_count = len(res.get("files", []))
+                drive_count = len(_list_drive_audio_files(service, GOOGLE_DRIVE_AUDIO_FOLDER_ID))
                 if drive_count > 0:
                     return drive_count
         except Exception as e:
@@ -214,8 +240,16 @@ def get_drive_vault_tracks_count() -> int:
     return len(get_all_vault_tracks())
 
 
+def _song_family(track_name: str) -> str:
+    """Extracts the base song family so sliced movements of the same piece don't repeat back-to-back."""
+    stem = Path(track_name).stem.lower()
+    stem = re.sub(r"_part_\d+.*$", "", stem)
+    stem = re.sub(r"_(normal|slowed_reverb|subtle_reverb|master)$", "", stem)
+    return stem
+
+
 def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
-    """Picks a random audio track from the vault, optionally filtered by genre folder."""
+    """Picks a non-repeating audio track from the vault, avoiding recent tracks and recent song families."""
     if genre:
         genre_dir = VAULT_DIR / genre
         if genre_dir.exists():
@@ -233,15 +267,32 @@ def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
     if not all_tracks:
         return None
 
+    # Exclude raw un-sliced full master files if mastered clips exist, and skip creepy/scary files
+    all_tracks = [
+        t for t in all_tracks
+        if "raw_library" not in t.parts
+        and not any(bad in t.stem.lower() for bad in AVOID_HEAVY_MOOD_KEYWORDS)
+    ]
+
     approved_names = set(_read_approved_track_names())
     if approved_names:
         approved_pool = [t for t in all_tracks if t.name in approved_names]
         if approved_pool:
             all_tracks = approved_pool
 
-    recent_names = set(_read_recent_track_names())
+    recent_list = _read_recent_track_names()
+    recent_names = set(recent_list)
+    recent_families = {_song_family(n) for n in recent_list[-RECENT_FAMILY_WINDOW:]}
+
+    # 1. Best pool: neither exact track nor same song family used recently
+    fresh_family_pool = [
+        t for t in all_tracks
+        if t.name not in recent_names and _song_family(t.name) not in recent_families
+    ]
+    # 2. Fallback pool: exact track not used recently
     fresh_pool = [t for t in all_tracks if t.name not in recent_names]
-    pool = fresh_pool if fresh_pool else all_tracks
+
+    pool = fresh_family_pool or fresh_pool or all_tracks
     weights = [_track_tone_score(t) for t in pool]
     return random.choices(pool, weights=weights, k=1)[0]
 
@@ -295,31 +346,32 @@ def master_audio_clip(
 
     base_master_chain = (
         "highpass=f=35,"
-        "lowpass=f=14500,"
-        "equalizer=f=140:t=q:w=1.0:g=2.2,"
-        "equalizer=f=3200:t=q:w=1.0:g=1.6,"
-        "acompressor=threshold=-20dB:ratio=3:attack=8:release=140:makeup=5,"
-        "dynaudnorm=f=200:g=13:p=0.9:m=8,"
-        "alimiter=limit=0.96"
+        "lowpass=f=15000,"
+        "equalizer=f=140:t=q:w=1.0:g=1.8,"
+        "equalizer=f=3200:t=q:w=1.0:g=1.2,"
+        "loudnorm=I=-16:TP=-1.5:LRA=11"
     )
+
+    fade_in = "afade=t=in:st=0:d=0.85:curve=qsin"
+    fade_out = f"afade=t=out:st={max(0.5, duration_seconds - 0.85):.2f}:d=0.85:curve=qsin"
 
     if style == "slowed_reverb":
         filter_expr = (
             "[0:a]asetrate=44100*0.94,aresample=44100,"
-            "aecho=0.7:0.65:80|130:0.25|0.18,"
+            "aecho=0.7:0.65:80|130:0.22|0.16,"
             f"{base_master_chain},"
-            f"afade=t=in:st=0:d=0.18,afade=t=out:st={duration_seconds - 0.55}:d=0.55[a]"
+            f"{fade_in},{fade_out}[a]"
         )
     elif style == "subtle_reverb":
         filter_expr = (
-            f"[0:a]aecho=0.7:0.55:45:0.14,"
+            f"[0:a]aecho=0.7:0.55:45:0.12,"
             f"{base_master_chain},"
-            f"afade=t=in:st=0:d=0.18,afade=t=out:st={duration_seconds - 0.55}:d=0.55[a]"
+            f"{fade_in},{fade_out}[a]"
         )
     else:
         filter_expr = (
             f"[0:a]{base_master_chain},"
-            f"afade=t=in:st=0:d=0.16,afade=t=out:st={duration_seconds - 0.5}:d=0.5[a]"
+            f"{fade_in},{fade_out}[a]"
         )
 
     cmd = [
