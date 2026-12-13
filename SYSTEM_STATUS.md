@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 12 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-13 06:16 PM IST`  
+> **Last Heartbeat:** `2026-12-13 06:31 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,7 +13,7 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 12 Failed Post(s) |
-| **Active Queue Depth** | **75 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Active Queue Depth** | **125 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
 | **Next Due Post** | `2026-12-13 07:41 PM IST` | Indian peak slot |
 | **Total Published** | **32 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
