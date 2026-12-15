@@ -1,8 +1,8 @@
 # Words: Live Control Center
 
-> **System Health:** 🔴 ERROR — 15 Failed Post(s)  
+> **System Health:** 🔴 ERROR — 16 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-15 08:31 PM IST`  
+> **Last Heartbeat:** `2026-12-15 11:31 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -12,21 +12,21 @@
 
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
-| **Status Badge** | **🔴 ERROR** | 15 Failed Post(s) |
-| **Active Queue Depth** | **120 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-15 10:34 PM IST` | Indian peak slot |
+| **Status Badge** | **🔴 ERROR** | 16 Failed Post(s) |
+| **Active Queue Depth** | **119 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-16 02:10 PM IST` | Indian peak slot |
 | **Total Published** | **34 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
-| **Failed Runs** | `15` | Automatic retry active |
-| **Google Drive Quotes Vault** | **461 Unused** / 500 | ~230 days autonomous runway |
+| **Failed Runs** | `16` | Automatic retry active |
+| **Google Drive Quotes Vault** | **460 Unused** / 500 | ~230 days autonomous runway |
 | **Google Drive Audio Vault** | **257 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-15 10:34 PM IST`
-- **Quote:** “Waiting for 'ready' is just fear in a costume. Start anyway.”
+- **Target Time:** `2026-12-16 02:10 PM IST`
+- **Quote:** “One small thing today beats one big thing 'someday.'”
 
 ### Last Successfully Published
 - **Published At:** `2026-12-14 11:33 PM IST`
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-15 10:34 PM IST` | “Waiting for 'ready' is just fear in a costume. Start an...” |
 | `2026-12-16 02:10 PM IST` | “One small thing today beats one big thing 'someday.'” |
 | `2026-12-16 10:13 PM IST` | “Fear doesn't mean stop. It means something matters. Do ...” |
 | `2026-12-17 11:27 AM IST` | “Courage isn't the absence of fear. It's deciding the ot...” |
 | `2026-12-17 10:27 PM IST` | “Your comfort zone is a nice place to visit. Nothing gro...” |
 | `2026-12-18 07:30 PM IST` | “Fear is loud. Your purpose is louder. Listen to that.” |
 | `2026-12-18 10:14 PM IST` | “Do the thing that scares you. That's where the growth i...” |
+| `2026-12-19 12:41 PM IST` | “Make the thing only you can make. The world doesn't nee...” |
 
 
 ---
