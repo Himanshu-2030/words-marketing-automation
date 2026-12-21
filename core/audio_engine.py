@@ -180,6 +180,8 @@ def _track_tone_score(track: Path) -> int:
     score -= sum(2 for k in AVOID_LOW_ENERGY_KEYWORDS if k in name)
     score += sum(3 for k in FORWARD_MOTION_KEYWORDS if k in name)
     score -= sum(2 for k in SLOW_INTROSPECTIVE_KEYWORDS if k in name)
+    if "ace_" in name:
+        score += 25
     if "slowed_reverb" in name:
         score -= 3
     if "normal" in name:
@@ -284,15 +286,22 @@ def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
     recent_names = set(recent_list)
     recent_families = {_song_family(n) for n in recent_list[-RECENT_FAMILY_WINDOW:]}
 
-    # 1. Best pool: neither exact track nor same song family used recently
+    # 1. Best pool: ACE-Step 1.5 Suno-class tracks not used recently
+    fresh_ace_pool = [
+        t for t in all_tracks
+        if t.name.startswith("ace_")
+        and t.name not in recent_names
+        and _song_family(t.name) not in recent_families
+    ]
+    # 2. Next pool: any track whose exact name and song family were not used recently
     fresh_family_pool = [
         t for t in all_tracks
         if t.name not in recent_names and _song_family(t.name) not in recent_families
     ]
-    # 2. Fallback pool: exact track not used recently
+    # 3. Fallback pool: exact track not used recently
     fresh_pool = [t for t in all_tracks if t.name not in recent_names]
 
-    pool = fresh_family_pool or fresh_pool or all_tracks
+    pool = fresh_ace_pool or fresh_family_pool or fresh_pool or all_tracks
     weights = [_track_tone_score(t) for t in pool]
     return random.choices(pool, weights=weights, k=1)[0]
 

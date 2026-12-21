@@ -129,3 +129,11 @@ lib_mildrelaxation_the_spring_time_by_prabajithk_122681.aac
 satie_gnoss_part_05_normal.aac
 chopin_nocturne_part_16_normal.aac
 satie_gnoss_part_05_normal.aac
+ace_01_emotional_neoclassical.aac
+ace_02_cinematic_ambient_pulse.aac
+ace_03_viral_lofi_chill.aac
+ace_04_indie_acoustic_guitar.aac
+ace_05_deep_cinematic_strings.aac
+ace_06_ethereal_vocal_pad.aac
+ace_07_midnight_jazz_rhodes.aac
+ace_08_golden_hour_electronic.aac
