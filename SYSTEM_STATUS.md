@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 24 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-22 01:10 AM IST`  
+> **Last Heartbeat:** `2026-12-22 02:31 AM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -19,7 +19,7 @@
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `24` | Automatic retry active |
 | **Google Drive Quotes Vault** | **448 Unused** / 500 | ~224 days autonomous runway |
-| **Google Drive Audio Vault** | **265 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
+| **Google Drive Audio Vault** | **295 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
