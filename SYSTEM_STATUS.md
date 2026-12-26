@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 27 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-26 02:31 PM IST`  
+> **Last Heartbeat:** `2026-12-26 05:33 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,25 +13,25 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 27 Failed Post(s) |
-| **Active Queue Depth** | **149 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-26 02:43 PM IST` | Indian peak slot |
-| **Total Published** | **43 Reels** | Zero duplicate content |
+| **Active Queue Depth** | **148 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-26 10:26 PM IST` | Indian peak slot |
+| **Total Published** | **44 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `27` | Automatic retry active |
-| **Google Drive Quotes Vault** | **762 Unused** / 822 | ~381 days autonomous runway |
+| **Google Drive Quotes Vault** | **761 Unused** / 822 | ~380 days autonomous runway |
 | **Google Drive Audio Vault** | **325 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-26 02:43 PM IST`
-- **Quote:** “Not everyone will like the real you. Good. That's called filtering — really.”
+- **Target Time:** `2026-12-26 10:26 PM IST`
+- **Quote:** “Honestly, stop performing. The people who matter already know who you are.”
 
 ### Last Successfully Published
-- **Published At:** `2026-12-26 02:33 AM IST`
-- **Quote:** “The energy you spend pretending? Spend it being you instead — really.”
-- **Instagram Media ID:** `18673777156000297`
+- **Published At:** `2026-12-26 05:33 PM IST`
+- **Quote:** “Not everyone will like the real you. Good. That's called filtering — really.”
+- **Instagram Media ID:** `18109290269020066`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-26 02:43 PM IST` | “Not everyone will like the real you. Good. That's calle...” |
 | `2026-12-26 10:26 PM IST` | “Honestly, stop performing. The people who matter alread...” |
 | `2026-12-27 02:22 PM IST` | “Honestly, not everyone will like the real you. Good. Th...” |
 | `2026-12-27 10:22 PM IST` | “Honestly, your value isn't negotiated in other people's...” |
 | `2026-12-28 11:39 AM IST` | “Honestly, you're not a backup plan. Stop accepting back...” |
 | `2026-12-28 10:16 PM IST` | “Honestly, you're not 'too much.' You're just not for th...” |
 | `2026-12-29 12:20 PM IST` | “Boundaries aren't mean. They're how you teach people yo...” |
+| `2026-12-29 10:08 PM IST` | “Honestly, if they can't handle your messy days, they do...” |
 
 
 ---
