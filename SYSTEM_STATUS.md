@@ -2,7 +2,7 @@
 
 > **System Health:** 🔴 ERROR — 27 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2026-12-28 08:31 PM IST`  
+> **Last Heartbeat:** `2026-12-28 11:33 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -13,25 +13,25 @@
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
 | **Status Badge** | **🔴 ERROR** | 27 Failed Post(s) |
-| **Active Queue Depth** | **194 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2026-12-28 10:16 PM IST` | Indian peak slot |
-| **Total Published** | **48 Reels** | Zero duplicate content |
+| **Active Queue Depth** | **193 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2026-12-29 12:20 PM IST` | Indian peak slot |
+| **Total Published** | **49 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
 | **Failed Runs** | `27` | Automatic retry active |
-| **Google Drive Quotes Vault** | **757 Unused** / 822 | ~378 days autonomous runway |
+| **Google Drive Quotes Vault** | **756 Unused** / 822 | ~378 days autonomous runway |
 | **Google Drive Audio Vault** | **325 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2026-12-28 10:16 PM IST`
-- **Quote:** “Honestly, you're not 'too much.' You're just not for them. That's okay.”
+- **Target Time:** `2026-12-29 12:20 PM IST`
+- **Quote:** “Boundaries aren't mean. They're how you teach people your value — really.”
 
 ### Last Successfully Published
-- **Published At:** `2026-12-28 01:32 PM IST`
-- **Quote:** “Honestly, you're not a backup plan. Stop accepting backup-plan treatment.”
-- **Instagram Media ID:** `18598861120077909`
+- **Published At:** `2026-12-28 11:33 PM IST`
+- **Quote:** “Honestly, you're not 'too much.' You're just not for them. That's okay.”
+- **Instagram Media ID:** `18042425006905819`
 
 ---
 
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2026-12-28 10:16 PM IST` | “Honestly, you're not 'too much.' You're just not for th...” |
 | `2026-12-29 12:20 PM IST` | “Boundaries aren't mean. They're how you teach people yo...” |
 | `2026-12-29 10:08 PM IST` | “Honestly, if they can't handle your messy days, they do...” |
 | `2026-12-30 07:23 PM IST` | “Your value isn't negotiated in other people's opinions ...” |
 | `2026-12-30 10:11 PM IST` | “You're not a backup plan. Stop accepting backup-plan tr...” |
 | `2026-12-31 12:18 PM IST` | “If they can't handle your messy days, they don't earn y...” |
 | `2026-12-31 11:26 PM IST` | “You're not 'too much.' You're just not for them. That's...” |
+| `2027-01-01 11:29 AM IST` | “Honestly, boundaries aren't mean. They're how you teach...” |
 
 
 ---
