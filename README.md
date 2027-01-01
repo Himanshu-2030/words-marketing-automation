@@ -94,6 +94,29 @@ Designed to run completely independently in the cloud (even when your MacBook is
 
 ---
 
+## Accounts, IDs & Cloud Map
+
+| Service | Account / Name | Identifier / URL |
+| :--- | :--- | :--- |
+| **Instagram** | `@wordsofficialapp` | Account ID: `17841466209941665` |
+| **Facebook Page** | `WordsApp` | Page ID: `1484930338032468` (linked to IG for Stories) |
+| **GitHub Repo** | `Himanshu-2030/words-marketing-automation` | `PUBLIC` (unlimited free Actions minutes) |
+| **Cloud Scheduler** | `cron-job.org` | Pings `publish_reels.yml` every 3 hours (`workflow_dispatch`) |
+| **Google Drive Videos** | `Words_Marketing_Reels` | Folder ID: `17VJu-eoMzDFex_wB8vOB3pLTvhB-rIA0` |
+| **Google Drive Audio** | `Words_Audio_Vault` | Folder ID: `1kH1IKlOB62xCZaVI290gGDRKNuVww_hF` (pure `ace_*.aac` only) |
+| **Google Drive Quotes** | `Words_Master_Quotes_Database` | Sheet ID: `1Xi2YJXYMYS7o0VcGxKQyRhecwV5bnI15fvoUUeWr-sI` |
+| **Google Drive Status** | `SYSTEM_STATUS.txt` | Inside `Words_Marketing_Reels` (10-line live mobile card) |
+| **Google OAuth App** | Client ID prefix `167708707432` | Keep Publishing Status = **In Production** (prevents 7-day expiry) |
+| **Local AI Music Studio** | ACE-Step 1.5 (Apple M5 MLX) | `~/ai-models/ACE-Step-1.5` |
+
+### When Do You Ever Need to Act?
+- **Daily / Weekly:** **Never.** Everything runs 100% in the cloud with your laptop closed.
+- **Only if `SYSTEM_STATUS.txt` turns `🔴 ERROR`:** Usually means a Meta token was revoked (only happens if you change your IG username/Accounts Center link) or Google OAuth expired.
+- **Optional (every ~1–2 months):** Run `scripts/generate_acestep_vault.py --count 30` on your MacBook to add fresh ACE-Step 1.5 songs so your soundtrack keeps evolving.
+- **Optional (once a year):** Run `scripts/seed_year_quotes.py` or `scripts/craft_quotes_foundry.py --sync` to add another year of clean original quotes.
+
+---
+
 ## Key Maintenance & Token Checklist (1-Year Hands-Off)
 
 | Credential / Service | Where It Lives | Expiry & Notes |
