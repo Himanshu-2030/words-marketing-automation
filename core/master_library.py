@@ -108,7 +108,11 @@ class MasterQuoteLibrary:
             qid = q.get("ID")
             approved = q.get("Approved_For_Reels", "").upper() == "TRUE"
             used = q.get("Used_On_IG", "").upper() == "TRUE"
-            quote_text = q.get("Quote", "")
+            quote_text = (q.get("Quote") or "").strip()
+            # Skip poisoned near-duplicate variants ("Honestly, ..." / "... — really.")
+            lower_q = quote_text.lower()
+            if lower_q.startswith("honestly,") or "— really" in lower_q or "-- really" in lower_q:
+                continue
             is_known_quote = _normalize_quote_text(quote_text) in published_or_queued_quotes
             if approved and not used and qid not in scheduled_ids and not is_known_quote:
                 return {

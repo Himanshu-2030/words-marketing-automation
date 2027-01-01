@@ -81,6 +81,10 @@ def sync_audio_vault_from_drive(max_download: int = 25) -> List[Path]:
             return get_all_vault_tracks()
 
         drive_files = _list_drive_audio_files(service, folder_id)
+        # Strictly prefer ACE-Step 1.5 (ace_*) tracks when syncing to cloud runners
+        ace_drive_files = [df for df in drive_files if df["name"].startswith("ace_")]
+        if ace_drive_files:
+            drive_files = ace_drive_files
         recent_names = set(_read_recent_track_names())
 
         # Prioritize fresh, non-repeated tracks when downloading on cloud runners
@@ -282,26 +286,17 @@ def pick_random_vault_track(genre: Optional[str] = None) -> Optional[Path]:
         if approved_pool:
             all_tracks = approved_pool
 
+    # Strict ACE-Step 1.5 priority: if any ace_* tracks exist, NEVER leak legacy tracks
+    ace_only = [t for t in all_tracks if t.name.startswith("ace_")]
+    if ace_only:
+        all_tracks = ace_only
+
     recent_list = _read_recent_track_names()
     recent_names = set(recent_list)
     recent_families = {_song_family(n) for n in recent_list[-RECENT_FAMILY_WINDOW:]}
 
-    # 1. Best pool: ACE-Step 1.5 Suno-class tracks not used recently
-    fresh_ace_pool = [
-        t for t in all_tracks
-        if t.name.startswith("ace_")
-        and t.name not in recent_names
-        and _song_family(t.name) not in recent_families
-    ]
-    # 2. Next pool: any track whose exact name and song family were not used recently
-    fresh_family_pool = [
-        t for t in all_tracks
-        if t.name not in recent_names and _song_family(t.name) not in recent_families
-    ]
-    # 3. Fallback pool: exact track not used recently
     fresh_pool = [t for t in all_tracks if t.name not in recent_names]
-
-    pool = fresh_ace_pool or fresh_family_pool or fresh_pool or all_tracks
+    pool = fresh_pool or all_tracks
     weights = [_track_tone_score(t) for t in pool]
     return random.choices(pool, weights=weights, k=1)[0]
 
