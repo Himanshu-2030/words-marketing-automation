@@ -1,8 +1,8 @@
 # Words: Live Control Center
 
-> **System Health:** 🔴 ERROR — 30 Failed Post(s)  
+> **System Health:** 🔴 ERROR — 31 Failed Post(s)  
 > **Details:** Duplicate guard blocked publish: quote already exists on Instagram/published history.  
-> **Last Heartbeat:** `2027-01-02 11:31 AM IST`  
+> **Last Heartbeat:** `2027-01-02 02:31 PM IST`  
 > **Instagram Profile:** [@wordsofficialapp](https://www.instagram.com/wordsofficialapp/)  
 > **Facebook Page:** [WordsApp](https://www.facebook.com/profile.php?id=1484930338032468)
 
@@ -12,21 +12,21 @@
 
 | Metric | Live Value | Notes |
 | :--- | :--- | :--- |
-| **Status Badge** | **🔴 ERROR** | 30 Failed Post(s) |
-| **Active Queue Depth** | **63 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
-| **Next Due Post** | `2027-01-02 12:13 PM IST` | Indian peak slot |
+| **Status Badge** | **🔴 ERROR** | 31 Failed Post(s) |
+| **Active Queue Depth** | **62 Scheduled Reels** | Fully rendered & uploaded to Google Drive |
+| **Next Due Post** | `2027-01-02 11:15 PM IST` | Indian peak slot |
 | **Total Published** | **54 Reels** | Zero duplicate content |
 | **Overdue / Missed** | `0` | Triggered automatically on recovery |
-| **Failed Runs** | `30` | Automatic retry active |
-| **Google Drive Quotes Vault** | **749 Unused** / 802 | ~374 days autonomous runway |
+| **Failed Runs** | `31` | Automatic retry active |
+| **Google Drive Quotes Vault** | **748 Unused** / 802 | ~374 days autonomous runway |
 | **Google Drive Audio Vault** | **168 Studio Tracks** | Neoclassical piano, ambient, slowed+reverb |
 | **Video Typography** | **Livvic Normal Italic** | Non-bold, pure `#000000`, 00:00:00 cover |
 
 ---
 
 ### Next Upcoming Post
-- **Target Time:** `2027-01-02 12:13 PM IST`
-- **Quote:** “You'll know it's real when you don't have to perform.”
+- **Target Time:** `2027-01-02 11:15 PM IST`
+- **Quote:** “You're not behind. You're becoming. There's a difference.”
 
 ### Last Successfully Published
 - **Published At:** `2027-01-01 11:33 AM IST`
@@ -39,13 +39,13 @@
 
 | Scheduled Slot (IST) | Content Snippet |
 | :--- | :--- |
-| `2027-01-02 12:13 PM IST` | “You'll know it's real when you don't have to perform.” |
 | `2027-01-02 11:15 PM IST` | “You're not behind. You're becoming. There's a differenc...” |
 | `2027-01-03 07:22 PM IST` | “Motivation is a mood. Discipline is a decision. Make th...” |
 | `2027-01-03 10:18 PM IST` | “Tough days don't ask for your permission. They ask for ...” |
 | `2027-01-04 02:33 PM IST` | “You can be tired and still be unbreakable. They are not...” |
 | `2027-01-04 10:07 PM IST` | “The mind quits long before the body does. Argue with it...” |
 | `2027-01-05 06:19 PM IST` | “Pressure reveals what practice built.” |
+| `2027-01-05 11:14 PM IST` | “Do one more rep of the hard thing, then decide how you ...” |
 
 
 ---
